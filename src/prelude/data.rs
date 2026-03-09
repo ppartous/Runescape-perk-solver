@@ -949,6 +949,25 @@ impl Data {
                         },
                     ])
                 },
+                MaterialName::EclipticComponents => CompPerksPerGizmoType {
+                    ancient_only: false,
+                    weapon: StackVec::new(&[
+                        ComponentValues {
+                            perk: PerkName::Equilibrium,
+                            base: 40,
+                            roll: 8
+                        },
+                    ]),
+                    armour: StackVec::new(&[
+                        ComponentValues {
+                            perk: PerkName::Equilibrium,
+                            base: 40,
+                            roll: 8
+                        },
+                    ]),
+                    tool: StackVec::new(&[
+                    ])
+                },
                 MaterialName::EnhancingComponents => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
@@ -4746,6 +4765,51 @@ impl Data {
                             rank: 4,
                             cost: 160,
                             threshold: 240,
+                            ancient_only: true,
+                            doubleslot: false
+                        },
+                    ])
+                },
+                PerkName::Equilibrium => PerkRanksData {
+                    doubleslot: false,
+                    ranks: StackVec::new(&[
+                        PerkRankValues {
+                            name: PerkName::Equilibrium,
+                            rank: 0,
+                            cost: 0,
+                            threshold: 0,
+                            ancient_only: false,
+                            doubleslot: false
+                        },
+                        PerkRankValues {
+                            name: PerkName::Equilibrium,
+                            rank: 1,
+                            cost: 40,
+                            threshold: 55,
+                            ancient_only: false,
+                            doubleslot: false
+                        },
+                        PerkRankValues {
+                            name: PerkName::Equilibrium,
+                            rank: 2,
+                            cost: 90,
+                            threshold: 115,
+                            ancient_only: false,
+                            doubleslot: false
+                        },
+                        PerkRankValues {
+                            name: PerkName::Equilibrium,
+                            rank: 3,
+                            cost: 175,
+                            threshold: 170,
+                            ancient_only: false,
+                            doubleslot: false
+                        },
+                        PerkRankValues {
+                            name: PerkName::Equilibrium,
+                            rank: 4,
+                            cost: 185,
+                            threshold: 200,
                             ancient_only: true,
                             doubleslot: false
                         },
