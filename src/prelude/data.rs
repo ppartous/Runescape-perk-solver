@@ -1821,8 +1821,18 @@ impl Data {
                 MaterialName::ManufacturedComponents => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
+                        ComponentValues {
+                            perk: PerkName::Equilibrium,
+                            base: 7,
+                            roll: 17
+                        },
                     ]),
                     armour: StackVec::new(&[
+                        ComponentValues {
+                            perk: PerkName::Equilibrium,
+                            base: 7,
+                            roll: 17
+                        },
                     ]),
                     tool: StackVec::new(&[
                         ComponentValues {
