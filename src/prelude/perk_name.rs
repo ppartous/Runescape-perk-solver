@@ -49,6 +49,7 @@ pub enum PerkName {
     DragonSlayer,
     Efficient,
     Energising,
+    Equilibrium,
     EnhancedDevoted,
     EnhancedEfficient,
     Enlightened,

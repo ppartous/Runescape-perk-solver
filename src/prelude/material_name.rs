@@ -66,6 +66,8 @@ pub enum MaterialName {
     DirectComponents,
     #[strum(serialize = "Dragonfire components")]
     DragonfireComponents,
+    #[strum(serialize = "Ecliptic components")]
+    EclipticComponents,
     #[strum(serialize = "Enhancing components")]
     EnhancingComponents,
     #[strum(serialize = "Ethereal components")]
@@ -304,6 +306,7 @@ pub static RARE_MATERIALS: &[MaterialName] = &[
     MaterialName::CulinaryComponents,
     MaterialName::CywirComponents,
     MaterialName::DragonfireComponents,
+    MaterialName::EclipticComponents,
     MaterialName::ExplosiveComponents,
     MaterialName::FacetedComponents,
     MaterialName::FortunateComponents,
