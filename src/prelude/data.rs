@@ -126,11 +126,6 @@ impl Data {
                     ancient_only: false,
                     weapon: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Talking,
                             base: 7,
                             roll: 27
@@ -140,18 +135,8 @@ impl Data {
                             base: 5,
                             roll: 15
                         },
-                        ComponentValues {
-                            perk: PerkName::Inaccurate,
-                            base: 8,
-                            roll: 33
-                        },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
                         ComponentValues {
                             perk: PerkName::Talking,
                             base: 7,
@@ -170,11 +155,6 @@ impl Data {
                     ]),
                     tool: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Talking,
                             base: 7,
                             roll: 27
@@ -190,44 +170,19 @@ impl Data {
                     ancient_only: false,
                     weapon: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Biting,
                             base: 5,
                             roll: 15
-                        },
-                        ComponentValues {
-                            perk: PerkName::JunkFood,
-                            base: 8,
-                            roll: 33
                         },
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Biting,
                             base: 5,
                             roll: 15
                         },
-                        ComponentValues {
-                            perk: PerkName::JunkFood,
-                            base: 8,
-                            roll: 33
-                        },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
                         ComponentValues {
                             perk: PerkName::Honed,
                             base: 7,
@@ -342,11 +297,6 @@ impl Data {
                             roll: 33
                         },
                         ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 7,
-                            roll: 27
-                        },
-                        ComponentValues {
                             perk: PerkName::Hallucinogenic,
                             base: 7,
                             roll: 28
@@ -364,11 +314,6 @@ impl Data {
                             roll: 33
                         },
                         ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 7,
-                            roll: 27
-                        },
-                        ComponentValues {
                             perk: PerkName::Hallucinogenic,
                             base: 7,
                             roll: 28
@@ -377,11 +322,6 @@ impl Data {
                             perk: PerkName::DemonSlayer,
                             base: 5,
                             roll: 15
-                        },
-                        ComponentValues {
-                            perk: PerkName::Profane,
-                            base: 8,
-                            roll: 33
                         },
                         ComponentValues {
                             perk: PerkName::CrystalShield,
@@ -394,11 +334,6 @@ impl Data {
                             perk: PerkName::GlowWorm,
                             base: 9,
                             roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 7,
-                            roll: 27
                         },
                         ComponentValues {
                             perk: PerkName::Hallucinogenic,
@@ -455,16 +390,6 @@ impl Data {
                             roll: 33
                         },
                         ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::UndeadBait,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
                             perk: PerkName::Mobile,
                             base: 7,
                             roll: 28
@@ -479,16 +404,6 @@ impl Data {
                         ComponentValues {
                             perk: PerkName::Scavenging,
                             base: 9,
-                            roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::UndeadBait,
-                            base: 8,
                             roll: 33
                         },
                         ComponentValues {
@@ -530,22 +445,12 @@ impl Data {
                             roll: 15
                         },
                         ComponentValues {
-                            perk: PerkName::Profane,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
                             perk: PerkName::Bulwark,
                             base: 9,
                             roll: 33
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Confused,
-                            base: 8,
-                            roll: 33
-                        },
                         ComponentValues {
                             perk: PerkName::Furnace,
                             base: 7,
@@ -561,27 +466,12 @@ impl Data {
                             base: 7,
                             roll: 28
                         },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::Mediocrity,
-                            base: 8,
-                            roll: 33
-                        },
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
                             perk: PerkName::Hallucinogenic,
                             base: 7,
                             roll: 28
-                        },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 8,
-                            roll: 32
                         },
                         ComponentValues {
                             perk: PerkName::Preparation,
@@ -620,11 +510,6 @@ impl Data {
                             base: 5,
                             roll: 15
                         },
-                        ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 8,
-                            roll: 32
-                        },
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
@@ -643,18 +528,8 @@ impl Data {
                             roll: 15
                         },
                         ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Turtling,
                             base: 9,
-                            roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::Profane,
-                            base: 8,
                             roll: 33
                         },
                         ComponentValues {
@@ -668,11 +543,6 @@ impl Data {
                             perk: PerkName::Efficient,
                             base: 5,
                             roll: 13
-                        },
-                        ComponentValues {
-                            perk: PerkName::Cheapskate,
-                            base: 8,
-                            roll: 32
                         },
                     ])
                 },
@@ -722,16 +592,6 @@ impl Data {
                             base: 9,
                             roll: 33
                         },
-                        ComponentValues {
-                            perk: PerkName::Inaccurate,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::Mediocrity,
-                            base: 8,
-                            roll: 32
-                        },
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
@@ -757,16 +617,6 @@ impl Data {
                     ancient_only: false,
                     weapon: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::JunkFood,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
                             perk: PerkName::Eruptive,
                             base: 5,
                             roll: 13
@@ -779,16 +629,6 @@ impl Data {
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::JunkFood,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
                             perk: PerkName::Lucky,
                             base: 5,
                             roll: 15
@@ -800,11 +640,6 @@ impl Data {
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Butterfingers,
-                            base: 8,
-                            roll: 32
-                        },
                         ComponentValues {
                             perk: PerkName::Charitable,
                             base: 7,
@@ -831,11 +666,6 @@ impl Data {
                             roll: 33
                         },
                         ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::Mobile,
                             base: 12,
                             roll: 44
@@ -846,11 +676,6 @@ impl Data {
                             perk: PerkName::DemonSlayer,
                             base: 9,
                             roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 12,
-                            roll: 45
                         },
                         ComponentValues {
                             perk: PerkName::Mobile,
@@ -869,38 +694,18 @@ impl Data {
                             base: 12,
                             roll: 44
                         },
-                        ComponentValues {
-                            perk: PerkName::Butterfingers,
-                            base: 9,
-                            roll: 33
-                        },
                     ])
                 },
                 MaterialName::DirectComponents => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
                             perk: PerkName::Biting,
                             base: 9,
                             roll: 33
                         },
-                        ComponentValues {
-                            perk: PerkName::Blunted,
-                            base: 12,
-                            roll: 45
-                        },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 12,
-                            roll: 44
-                        },
                         ComponentValues {
                             perk: PerkName::Biting,
                             base: 9,
@@ -908,11 +713,6 @@ impl Data {
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 12,
-                            roll: 44
-                        },
                         ComponentValues {
                             perk: PerkName::Charitable,
                             base: 12,
@@ -967,11 +767,6 @@ impl Data {
                             base: 12,
                             roll: 44
                         },
-                        ComponentValues {
-                            perk: PerkName::Inaccurate,
-                            base: 12,
-                            roll: 45
-                        },
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
@@ -992,11 +787,6 @@ impl Data {
                     ]),
                     tool: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Cheapskate,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::Refined,
                             base: 9,
                             roll: 33
@@ -1012,22 +802,12 @@ impl Data {
                     ancient_only: false,
                     weapon: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::Wise,
                             base: 12,
                             roll: 40
                         },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 12,
-                            roll: 45
-                        },
                         ComponentValues {
                             perk: PerkName::Wise,
                             base: 12,
@@ -1041,11 +821,6 @@ impl Data {
                     ]),
                     tool: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::Wise,
                             base: 12,
                             roll: 40
@@ -1055,23 +830,8 @@ impl Data {
                 MaterialName::EvasiveComponents => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::Blunted,
-                            base: 12,
-                            roll: 45
-                        },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 12,
-                            roll: 44
-                        },
                         ComponentValues {
                             perk: PerkName::Turtling,
                             base: 12,
@@ -1084,11 +844,6 @@ impl Data {
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 12,
-                            roll: 44
-                        },
                         ComponentValues {
                             perk: PerkName::Prosper,
                             base: 12,
@@ -1158,19 +913,9 @@ impl Data {
                     ancient_only: false,
                     weapon: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 7,
-                            roll: 27
-                        },
-                        ComponentValues {
                             perk: PerkName::Wise,
                             base: 9,
                             roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 8,
-                            roll: 32
                         },
                         ComponentValues {
                             perk: PerkName::Mobile,
@@ -1185,19 +930,9 @@ impl Data {
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 7,
-                            roll: 27
-                        },
-                        ComponentValues {
                             perk: PerkName::Wise,
                             base: 9,
                             roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 8,
-                            roll: 32
                         },
                         ComponentValues {
                             perk: PerkName::Mobile,
@@ -1209,18 +944,8 @@ impl Data {
                             base: 5,
                             roll: 15
                         },
-                        ComponentValues {
-                            perk: PerkName::Profane,
-                            base: 8,
-                            roll: 33
-                        },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 7,
-                            roll: 27
-                        },
                         ComponentValues {
                             perk: PerkName::Wise,
                             base: 9,
@@ -1343,16 +1068,6 @@ impl Data {
                             base: 5,
                             roll: 15
                         },
-                        ComponentValues {
-                            perk: PerkName::Inaccurate,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::Mediocrity,
-                            base: 8,
-                            roll: 32
-                        },
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
@@ -1378,27 +1093,12 @@ impl Data {
                     ancient_only: false,
                     weapon: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
                             perk: PerkName::Efficient,
                             base: 9,
                             roll: 32
                         },
-                        ComponentValues {
-                            perk: PerkName::Inaccurate,
-                            base: 12,
-                            roll: 45
-                        },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 12,
-                            roll: 44
-                        },
                         ComponentValues {
                             perk: PerkName::Efficient,
                             base: 9,
@@ -1412,11 +1112,6 @@ impl Data {
                     ]),
                     tool: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
                             perk: PerkName::Efficient,
                             base: 9,
                             roll: 32
@@ -1426,28 +1121,8 @@ impl Data {
                 MaterialName::HeavyComponents => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 12,
-                            roll: 45
-                        },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 12,
-                            roll: 45
-                        },
                         ComponentValues {
                             perk: PerkName::Bulwark,
                             base: 12,
@@ -1460,16 +1135,6 @@ impl Data {
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::Butterfingers,
-                            base: 12,
-                            roll: 45
-                        },
                         ComponentValues {
                             perk: PerkName::Breakdown,
                             base: 12,
@@ -1559,11 +1224,6 @@ impl Data {
                             roll: 33
                         },
                         ComponentValues {
-                            perk: PerkName::JunkFood,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::Energising,
                             base: 12,
                             roll: 44
@@ -1579,11 +1239,6 @@ impl Data {
                             perk: PerkName::Ultimatums,
                             base: 9,
                             roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::JunkFood,
-                            base: 12,
-                            roll: 45
                         },
                         ComponentValues {
                             perk: PerkName::Energising,
@@ -1639,11 +1294,6 @@ impl Data {
                             perk: PerkName::Hallucinogenic,
                             base: 12,
                             roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::Inaccurate,
-                            base: 12,
-                            roll: 45
                         },
                     ]),
                     armour: StackVec::new(&[
@@ -1711,11 +1361,6 @@ impl Data {
                             base: 9,
                             roll: 33
                         },
-                        ComponentValues {
-                            perk: PerkName::Profane,
-                            base: 12,
-                            roll: 45
-                        },
                     ]),
                     tool: StackVec::new(&[
                         ComponentValues {
@@ -1728,16 +1373,6 @@ impl Data {
                 MaterialName::MagicParts => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::UndeadBait,
-                            base: 8,
-                            roll: 33
-                        },
                         ComponentValues {
                             perk: PerkName::Crackling,
                             base: 9,
@@ -1761,16 +1396,6 @@ impl Data {
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::UndeadBait,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
                             perk: PerkName::Crackling,
                             base: 9,
                             roll: 33
@@ -1787,11 +1412,6 @@ impl Data {
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
                         ComponentValues {
                             perk: PerkName::Honed,
                             base: 7,
@@ -1836,23 +1456,8 @@ impl Data {
                 MaterialName::MetallicParts => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::Mediocrity,
-                            base: 8,
-                            roll: 33
-                        },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
                         ComponentValues {
                             perk: PerkName::Bulwark,
                             base: 9,
@@ -1865,16 +1470,6 @@ impl Data {
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::Confused,
-                            base: 7,
-                            roll: 27
-                        },
                     ])
                 },
                 MaterialName::NoxiousComponents => CompPerksPerGizmoType {
@@ -1962,16 +1557,6 @@ impl Data {
                             base: 5,
                             roll: 13
                         },
-                        ComponentValues {
-                            perk: PerkName::Inaccurate,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::Mediocrity,
-                            base: 8,
-                            roll: 32
-                        },
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
@@ -2006,27 +1591,12 @@ impl Data {
                 MaterialName::PaddedParts => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 8,
-                            roll: 32
-                        },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 8,
-                            roll: 32
-                        },
                         ComponentValues {
                             perk: PerkName::Absorbative,
                             base: 5,
                             roll: 15
-                        },
-                        ComponentValues {
-                            perk: PerkName::Profane,
-                            base: 8,
-                            roll: 33
                         },
                     ]),
                     tool: StackVec::new(&[
@@ -2034,11 +1604,6 @@ impl Data {
                             perk: PerkName::Polishing,
                             base: 7,
                             roll: 28
-                        },
-                        ComponentValues {
-                            perk: PerkName::Butterfingers,
-                            base: 7,
-                            roll: 27
                         },
                         ComponentValues {
                             perk: PerkName::Breakdown,
@@ -2079,16 +1644,6 @@ impl Data {
                             base: 12,
                             roll: 40
                         },
-                        ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
-                            perk: PerkName::Mediocrity,
-                            base: 12,
-                            roll: 44
-                        },
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
@@ -2105,11 +1660,6 @@ impl Data {
                             perk: PerkName::Wise,
                             base: 12,
                             roll: 40
-                        },
-                        ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 12,
-                            roll: 45
                         },
                     ]),
                     tool: StackVec::new(&[
@@ -2138,23 +1688,8 @@ impl Data {
                 MaterialName::PlatedParts => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::Blunted,
-                            base: 8,
-                            roll: 32
-                        },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 8,
-                            roll: 33
-                        },
                         ComponentValues {
                             perk: PerkName::Absorbative,
                             base: 5,
@@ -2162,11 +1697,6 @@ impl Data {
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 8,
-                            roll: 33
-                        },
                     ])
                 },
                 MaterialName::PowerfulComponents => CompPerksPerGizmoType {
@@ -2181,11 +1711,6 @@ impl Data {
                             perk: PerkName::TrophyTaker,
                             base: 12,
                             roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::Blunted,
-                            base: 12,
-                            roll: 45
                         },
                     ]),
                     armour: StackVec::new(&[
@@ -2217,11 +1742,6 @@ impl Data {
                             roll: 33
                         },
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::Scavenging,
                             base: 12,
                             roll: 40
@@ -2239,37 +1759,17 @@ impl Data {
                             roll: 33
                         },
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::Scavenging,
                             base: 12,
                             roll: 40
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 12,
-                            roll: 45
-                        },
                     ])
                 },
                 MaterialName::PreciseComponents => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::Blunted,
-                            base: 12,
-                            roll: 45
-                        },
                         ComponentValues {
                             perk: PerkName::Eruptive,
                             base: 9,
@@ -2287,18 +1787,8 @@ impl Data {
                         },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 12,
-                            roll: 44
-                        },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 12,
-                            roll: 44
-                        },
                         ComponentValues {
                             perk: PerkName::Honed,
                             base: 9,
@@ -2315,11 +1805,6 @@ impl Data {
                             roll: 33
                         },
                         ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::ShieldBashing,
                             base: 12,
                             roll: 40
@@ -2330,11 +1815,6 @@ impl Data {
                             perk: PerkName::Hoarding,
                             base: 9,
                             roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 12,
-                            roll: 45
                         },
                         ComponentValues {
                             perk: PerkName::ShieldBashing,
@@ -2364,32 +1844,7 @@ impl Data {
                             roll: 25
                         },
                         ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
                             perk: PerkName::Energising,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
-                            perk: PerkName::Inaccurate,
                             base: 11,
                             roll: 25
                         },
@@ -2397,26 +1852,6 @@ impl Data {
                     armour: StackVec::new(&[
                         ComponentValues {
                             perk: PerkName::Hoarding,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
-                            perk: PerkName::DemonBait,
                             base: 11,
                             roll: 25
                         },
@@ -2434,16 +1869,6 @@ impl Data {
                     tool: StackVec::new(&[
                         ComponentValues {
                             perk: PerkName::Hoarding,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 11,
-                            roll: 25
-                        },
-                        ComponentValues {
-                            perk: PerkName::Cautious,
                             base: 11,
                             roll: 25
                         },
@@ -2563,11 +1988,6 @@ impl Data {
                     ancient_only: false,
                     weapon: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::Taunting,
                             base: 9,
                             roll: 33
@@ -2579,11 +1999,6 @@ impl Data {
                         },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::DragonBait,
-                            base: 12,
-                            roll: 45
-                        },
                         ComponentValues {
                             perk: PerkName::Taunting,
                             base: 9,
@@ -2680,11 +2095,6 @@ impl Data {
                             roll: 15
                         },
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Hallucinogenic,
                             base: 7,
                             roll: 28
@@ -2702,11 +2112,6 @@ impl Data {
                             roll: 15
                         },
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Hallucinogenic,
                             base: 7,
                             roll: 28
@@ -2716,18 +2121,8 @@ impl Data {
                             base: 7,
                             roll: 27
                         },
-                        ComponentValues {
-                            perk: PerkName::Profane,
-                            base: 8,
-                            roll: 33
-                        },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
                         ComponentValues {
                             perk: PerkName::Hallucinogenic,
                             base: 7,
@@ -2749,19 +2144,9 @@ impl Data {
                             roll: 33
                         },
                         ComponentValues {
-                            perk: PerkName::UndeadBait,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
                             perk: PerkName::Energising,
                             base: 7,
                             roll: 27
-                        },
-                        ComponentValues {
-                            perk: PerkName::Blunted,
-                            base: 8,
-                            roll: 32
                         },
                         ComponentValues {
                             perk: PerkName::Eruptive,
@@ -2773,11 +2158,6 @@ impl Data {
                         ComponentValues {
                             perk: PerkName::Scavenging,
                             base: 9,
-                            roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::UndeadBait,
-                            base: 8,
                             roll: 33
                         },
                         ComponentValues {
@@ -2793,11 +2173,6 @@ impl Data {
                     ]),
                     tool: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Cheapskate,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
                             perk: PerkName::Refined,
                             base: 7,
                             roll: 27
@@ -2808,16 +2183,6 @@ impl Data {
                     ancient_only: false,
                     weapon: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 7,
-                            roll: 28
-                        },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Genocidal,
                             base: 5,
                             roll: 13
@@ -2831,11 +2196,6 @@ impl Data {
                             perk: PerkName::Taunting,
                             base: 5,
                             roll: 15
-                        },
-                        ComponentValues {
-                            perk: PerkName::JunkFood,
-                            base: 8,
-                            roll: 33
                         },
                         ComponentValues {
                             perk: PerkName::Flanking,
@@ -2845,16 +2205,6 @@ impl Data {
                     ]),
                     armour: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 7,
-                            roll: 28
-                        },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Genocidal,
                             base: 5,
                             roll: 13
@@ -2869,23 +2219,8 @@ impl Data {
                             base: 5,
                             roll: 15
                         },
-                        ComponentValues {
-                            perk: PerkName::JunkFood,
-                            base: 8,
-                            roll: 33
-                        },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 7,
-                            roll: 28
-                        },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 8,
-                            roll: 32
-                        },
                     ])
                 },
                 MaterialName::SpiritualParts => CompPerksPerGizmoType {
@@ -2897,28 +2232,13 @@ impl Data {
                             roll: 13
                         },
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Hoarding,
                             base: 5,
                             roll: 15
                         },
                         ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 7,
-                            roll: 27
-                        },
-                        ComponentValues {
                             perk: PerkName::Wise,
                             base: 9,
-                            roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::Inaccurate,
-                            base: 8,
                             roll: 33
                         },
                     ]),
@@ -2929,19 +2249,9 @@ impl Data {
                             roll: 13
                         },
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Hoarding,
                             base: 5,
                             roll: 15
-                        },
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 7,
-                            roll: 27
                         },
                         ComponentValues {
                             perk: PerkName::Wise,
@@ -2956,19 +2266,9 @@ impl Data {
                             roll: 13
                         },
                         ComponentValues {
-                            perk: PerkName::Antitheism,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Hoarding,
                             base: 5,
                             roll: 15
-                        },
-                        ComponentValues {
-                            perk: PerkName::Cautious,
-                            base: 7,
-                            roll: 27
                         },
                         ComponentValues {
                             perk: PerkName::Wise,
@@ -2986,21 +2286,6 @@ impl Data {
                             roll: 15
                         },
                         ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 7,
-                            roll: 28
-                        },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::UndeadBait,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
                             perk: PerkName::Energising,
                             base: 7,
                             roll: 27
@@ -3013,21 +2298,6 @@ impl Data {
                             roll: 15
                         },
                         ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 7,
-                            roll: 28
-                        },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
-                            perk: PerkName::UndeadBait,
-                            base: 8,
-                            roll: 33
-                        },
-                        ComponentValues {
                             perk: PerkName::Energising,
                             base: 7,
                             roll: 27
@@ -3038,16 +2308,6 @@ impl Data {
                             perk: PerkName::GlowWorm,
                             base: 5,
                             roll: 15
-                        },
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 7,
-                            roll: 28
-                        },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 8,
-                            roll: 32
                         },
                         ComponentValues {
                             perk: PerkName::Rapid,
@@ -3064,28 +2324,8 @@ impl Data {
                 MaterialName::StrongComponents => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 12,
-                            roll: 45
-                        },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 12,
-                            roll: 45
-                        },
                         ComponentValues {
                             perk: PerkName::Absorbative,
                             base: 9,
@@ -3098,35 +2338,15 @@ impl Data {
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Committed,
-                            base: 12,
-                            roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 12,
-                            roll: 45
-                        },
                     ])
                 },
                 MaterialName::StunningComponents => CompPerksPerGizmoType {
                     ancient_only: false,
                     weapon: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::ClearHeaded,
                             base: 9,
                             roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::Mediocrity,
-                            base: 12,
-                            roll: 44
                         },
                         ComponentValues {
                             perk: PerkName::Mysterious,
@@ -3135,11 +2355,6 @@ impl Data {
                         },
                     ]),
                     armour: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 12,
-                            roll: 45
-                        },
                         ComponentValues {
                             perk: PerkName::ClearHeaded,
                             base: 9,
@@ -3153,19 +2368,9 @@ impl Data {
                     ]),
                     tool: StackVec::new(&[
                         ComponentValues {
-                            perk: PerkName::Fatiguing,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::Mysterious,
                             base: 12,
                             roll: 44
-                        },
-                        ComponentValues {
-                            perk: PerkName::Confused,
-                            base: 12,
-                            roll: 40
                         },
                     ])
                 },
@@ -3178,11 +2383,6 @@ impl Data {
                             roll: 33
                         },
                         ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::Mobile,
                             base: 12,
                             roll: 44
@@ -3193,11 +2393,6 @@ impl Data {
                             perk: PerkName::Looting,
                             base: 9,
                             roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 12,
-                            roll: 45
                         },
                         ComponentValues {
                             perk: PerkName::Mobile,
@@ -3211,11 +2406,6 @@ impl Data {
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Confused,
-                            base: 12,
-                            roll: 45
-                        },
                     ])
                 },
                 MaterialName::SwiftComponents => CompPerksPerGizmoType {
@@ -3230,11 +2420,6 @@ impl Data {
                             perk: PerkName::ShieldBashing,
                             base: 12,
                             roll: 40
-                        },
-                        ComponentValues {
-                            perk: PerkName::Blunted,
-                            base: 12,
-                            roll: 45
                         },
                     ]),
                     armour: StackVec::new(&[
@@ -3266,11 +2451,6 @@ impl Data {
                             roll: 15
                         },
                         ComponentValues {
-                            perk: PerkName::Blunted,
-                            base: 8,
-                            roll: 32
-                        },
-                        ComponentValues {
                             perk: PerkName::Mysterious,
                             base: 9,
                             roll: 33
@@ -3281,11 +2461,6 @@ impl Data {
                             perk: PerkName::Hoarding,
                             base: 5,
                             roll: 15
-                        },
-                        ComponentValues {
-                            perk: PerkName::Profane,
-                            base: 8,
-                            roll: 33
                         },
                         ComponentValues {
                             perk: PerkName::Mysterious,
@@ -3303,11 +2478,6 @@ impl Data {
                             perk: PerkName::Mysterious,
                             base: 9,
                             roll: 33
-                        },
-                        ComponentValues {
-                            perk: PerkName::Butterfingers,
-                            base: 8,
-                            roll: 32
                         },
                     ])
                 },
@@ -3407,11 +2577,6 @@ impl Data {
                             roll: 44
                         },
                         ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::ClearHeaded,
                             base: 12,
                             roll: 40
@@ -3429,11 +2594,6 @@ impl Data {
                             roll: 44
                         },
                         ComponentValues {
-                            perk: PerkName::DemonBait,
-                            base: 12,
-                            roll: 45
-                        },
-                        ComponentValues {
                             perk: PerkName::ClearHeaded,
                             base: 12,
                             roll: 40
@@ -3445,11 +2605,6 @@ impl Data {
                         },
                     ]),
                     tool: StackVec::new(&[
-                        ComponentValues {
-                            perk: PerkName::Cheapskate,
-                            base: 12,
-                            roll: 40
-                        },
                         ComponentValues {
                             perk: PerkName::EnhancedEfficient,
                             base: 9,
@@ -4035,7 +3190,7 @@ impl Data {
                             rank: 3,
                             cost: 120,
                             threshold: 130,
-                            ancient_only: true,
+                            ancient_only: false,
                             doubleslot: false
                         },
                         PerkRankValues {
@@ -4043,7 +3198,7 @@ impl Data {
                             rank: 4,
                             cost: 160,
                             threshold: 170,
-                            ancient_only: true,
+                            ancient_only: false,
                             doubleslot: false
                         },
                         PerkRankValues {
@@ -4051,7 +3206,7 @@ impl Data {
                             rank: 5,
                             cost: 195,
                             threshold: 210,
-                            ancient_only: true,
+                            ancient_only: false,
                             doubleslot: false
                         },
                     ])
