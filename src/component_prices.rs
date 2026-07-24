@@ -16,7 +16,7 @@ static APP_USER_AGENT: &str = concat!(
 pub static PRICES: RwLock<Option<PriceMap>> = RwLock::new(None);
 static SHELL_PRICE: RwLock<f64> = RwLock::new(0.0);
 
-#[derive(PartialEq)]
+#[derive(PartialEq, Clone, Copy)]
 pub enum PriceSource {
     Online,
     Local,

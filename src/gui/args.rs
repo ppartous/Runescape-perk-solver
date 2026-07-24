@@ -1,19 +1,14 @@
 use clap::ValueEnum;
 use dioxus::prelude::*;
 use perk_solver::prelude::*;
-use std::collections::HashMap;
 use strum::VariantNames;
 
-#[inline_props]
-pub fn ArgsForm<'a>(
-    cx: Scope,
-    on_submit: EventHandler<'a, FormEvent>,
-    is_running: bool,
-) -> Element<'a> {
-    cx.render(rsx!(
+#[component]
+pub fn ArgsForm(on_submit: EventHandler<FormEvent>, is_running: bool) -> Element {
+    rsx! {
         form {
             id: "ArgsForm",
-            onsubmit: move |ev| on_submit.call(ev),
+            onsubmit: on_submit,
             div {
                 table {
                     tr {
@@ -23,7 +18,7 @@ pub fn ArgsForm<'a>(
                                 name: "perk one",
                                 margin_right: "3px",
                                 for &x in PerkName::VARIANTS.iter() {
-                                    option { value: x, x }
+                                    option { value: x, {x} }
                                 }
                             }
                             input { r#type: "number", name: "rank one", placeholder: "Rank", min: "1", max: "6" }
@@ -36,7 +31,7 @@ pub fn ArgsForm<'a>(
                                 name: "perk two",
                                 margin_right: "3px",
                                 for &x in ["Any"].iter().chain(PerkName::VARIANTS) {
-                                    option { value: x, x }
+                                    option { value: x, {x} }
                                 }
                             }
                             input { r#type: "number", name: "rank two", placeholder: "Rank", min: "1", max: "6" }
@@ -69,7 +64,7 @@ pub fn ArgsForm<'a>(
                             td {
                                 colspan: "2",
                                 input { r#type: "radio", name: "gizmo type", id: x, value: x, class: "form-check-input" }
-                                label { r#for: x, x }
+                                label { r#for: x, {x} }
                             }
                         }
                     }
@@ -88,7 +83,7 @@ pub fn ArgsForm<'a>(
                                     value: x.1,
                                     checked: if x.1 == "Price" { "true" } else { "false" },
                                 }
-                                label { r#for: x.0, x.0 }
+                                label { r#for: x.0, {x.0} }
                             }
                         }
                     }
@@ -117,6 +112,16 @@ pub fn ArgsForm<'a>(
                     tr {
                         th {
                             class: "help",
+                            title: "Comma separated list of material values to always include. Uses basic substring matching.",
+                            "Force include:"
+                        }
+                        td {
+                            input { r#type: "text", name: "exclude filter", placeholder: "e.g.: noxious, direct" }
+                        }
+                    }
+                    tr {
+                        th {
+                            class: "help",
                             title: "Limit the number of threads used to 80% of the amount available on the system rounded down.",
                             "Limit CPU usage:"
                         }
@@ -126,77 +131,83 @@ pub fn ArgsForm<'a>(
                     }
                 }
             }
-            if *is_running {
-                rsx!(
-                    button { r#type: "submit", value: "Submit", class: "btn btn-danger" , "Cancel" }
-                )
+            if is_running {
+                button { r#type: "submit", value: "Submit", class: "btn btn-danger" , "Cancel" }
             } else {
-                rsx!(
-                    button { r#type: "submit", value: "Submit", class: "btn btn-primary", "Start!" }
-                )
+                button { r#type: "submit", value: "Submit", class: "btn btn-primary", "Start!" }
             }
         }
-    ))
+    }
 }
 
-pub fn form_to_args(values: &HashMap<String, String>) -> Result<Args, String> {
+fn get_form_value(ev: &FormEvent, name: &str) -> Option<String> {
+    let Some(FormValue::Text(str)) = ev.get_first(name) else {
+        return None;
+    };
+    Some(str)
+}
+
+pub fn form_to_args(ev: &FormEvent) -> Result<Args, String> {
     let gizmo_type = GizmoType::from_str(
-        values
-            .get("gizmo type")
-            .ok_or(String::from("Please select a gizmo type"))?,
+        get_form_value(ev, "gizmo type")
+            .ok_or(String::from("Please select a gizmo type"))?
+            .as_str(),
         true,
     )?;
     let mut invention_level = vec![];
-    if let Some(x) = values.get("invention level low") {
+    if let Some(x) = get_form_value(ev, "invention level low") {
         if !x.is_empty() {
             invention_level.push(x.parse().unwrap());
         }
     }
-    if let Some(x) = values.get("invention level high") {
+    if let Some(x) = get_form_value(ev, "invention level high") {
         if !x.is_empty() {
             invention_level.push(x.parse().unwrap());
         }
     }
-    let rank = values
-        .get("rank one")
+    let rank = get_form_value(ev, "rank one")
         .map(|x| x.parse().unwrap_or(1))
         .unwrap_or(1);
-    let rank_two = values
-        .get("rank two")
+    let rank_two = get_form_value(ev, "rank two")
         .map(|x| x.parse().unwrap_or(1))
         .unwrap_or(1);
-    let exclude = values
-        .get("exclude filter")
+    let exclude = get_form_value(ev, "exclude filter")
+        .map(|x| x.replace(", ", ",").split(",").map(String::from).collect())
+        .unwrap_or_default();
+    let include = get_form_value(ev, "include extra")
         .map(|x| x.replace(", ", ",").split(",").map(String::from).collect())
         .unwrap_or_default();
     let sort_type = SortType::from_str(
-        values
-            .get("sort type")
-            .ok_or(String::from("Please select a sort type"))?,
+        get_form_value(ev, "sort type")
+            .ok_or(String::from("Please select a sort type"))?
+            .as_str(),
         true,
     )?;
-    let alt_count = values
-        .get("alt count")
+    let alt_count = get_form_value(ev, "alt count")
         .map(|x| x.parse().unwrap_or(0))
         .unwrap_or(0);
 
     let cli = Cli {
-        ancient: values.get("ancient").unwrap() == "true",
+        ancient: get_form_value(ev, "ancient")
+            .unwrap_or(String::from("false"))
+            .eq("true"),
         gizmo_type,
         invention_level,
         command: Commands::Gizmo {
-            perk: values.get("perk one").unwrap().clone(),
+            perk: get_form_value(ev, "perk one").unwrap(),
             rank,
-            perk_two: values.get("perk two").map(String::from),
+            perk_two: get_form_value(ev, "perk two").map(String::from),
             rank_two,
             fuzzy: false,
             exclude,
-            include: vec![],
+            include,
             sort_type,
             out_file: String::from("false"),
             price_file: Args::default().price_file.unwrap_or(String::from("false")),
             alt_count,
-            limit_cpu: values.get("limit CPU").unwrap() == "true",
+            limit_cpu: get_form_value(ev, "limit CPU")
+                .unwrap_or(String::from("false"))
+                .eq("true"),
         },
     };
     Args::create(&cli)

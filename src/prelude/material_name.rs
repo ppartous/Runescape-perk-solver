@@ -2,7 +2,7 @@ use colored::*;
 use itertools::Itertools;
 use std::str::FromStr;
 use strum::{Display, EnumIter, IntoEnumIterator};
-use strum_macros::{EnumCount, EnumVariantNames, IntoStaticStr};
+use strum_macros::{EnumCount, IntoStaticStr, VariantNames};
 
 #[derive(
     Debug,
@@ -17,7 +17,7 @@ use strum_macros::{EnumCount, EnumVariantNames, IntoStaticStr};
     Hash,
     EnumCount,
     EnumIter,
-    EnumVariantNames,
+    VariantNames,
     IntoStaticStr,
 )]
 #[strum(ascii_case_insensitive, use_phf)]

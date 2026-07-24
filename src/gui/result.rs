@@ -1,10 +1,13 @@
 use crate::wiki::{make_wiki_calc_link, WikiImage};
 use dioxus::prelude::*;
 use itertools::Itertools;
-use perk_solver::prelude::*;
+use perk_solver::{
+    prelude::*,
+    result::{format_float, format_price},
+};
 
-pub fn FullResultTable<'a>(cx: Scope<'a>, result: &Vec<Vec<ResultLine>>) -> Element<'a> {
-    cx.render(rsx!(
+pub fn FullResultTable(result: &Vec<Vec<ResultLine>>) -> Element {
+    rsx! {
         table {
             class: "wikitable",
             tr {
@@ -20,31 +23,31 @@ pub fn FullResultTable<'a>(cx: Scope<'a>, result: &Vec<Vec<ResultLine>>) -> Elem
             for lines in result.iter() {
                 tr {
                     td {
-                        rowspan: "{lines.len()}",
+                        rowspan: lines.len(),
                         match lines[0].level - (lines[0].level % 2) {
                             0 => String::from("1"),
                             x => format!("{x}-{}", x + 1)
                         }
                     }
-                    td { perk_solver::result::format_float(lines[0].prob_gizmo) }
-                    td { perk_solver::result::format_float(lines[0].prob_attempt) }
-                    td { perk_solver::result::format_price(lines[0].price) }
-                    td { MaterialName::vec_to_string(&lines[0].mat_combination) }
+                    td { {format_float(lines[0].prob_gizmo)} }
+                    td { {format_float(lines[0].prob_attempt)} }
+                    td { {format_price(lines[0].price)} }
+                    td { {MaterialName::vec_to_string(&lines[0].mat_combination)} }
                 }
                 for line in lines.iter().skip(1) {
                     tr {
-                        td { perk_solver::result::format_float(line.prob_gizmo) }
-                        td { perk_solver::result::format_float(line.prob_attempt) }
-                        td { perk_solver::result::format_price(line.price) }
-                        td { MaterialName::vec_to_string(&line.mat_combination) }
+                        td { {format_float(line.prob_gizmo)} }
+                        td { {format_float(line.prob_attempt)} }
+                        td { {format_price(line.price)} }
+                        td { {MaterialName::vec_to_string(&line.mat_combination)} }
                     }
                 }
             }
         }
-    ))
+    }
 }
 
-pub fn ResultTable<'a>(cx: Scope<'a>, result: &Vec<Vec<ResultLine>>, args: &Args) -> Element<'a> {
+pub fn ResultTable(result: &Vec<Vec<ResultLine>>, args: &Args) -> Element {
     if let Some((best_gizmo_index, best_attempt_index, best_price_index)) =
         perk_solver::result::get_best_of_each(result)
     {
@@ -59,7 +62,7 @@ pub fn ResultTable<'a>(cx: Scope<'a>, result: &Vec<Vec<ResultLine>>, args: &Args
         let best_attempt_prob = result[best_attempt_index][0].prob_attempt;
         let best_price = result[best_price_index][0].price;
 
-        cx.render(rsx!(
+        rsx! {
             div {
                 class: "result",
                 table {
@@ -91,15 +94,15 @@ pub fn ResultTable<'a>(cx: Scope<'a>, result: &Vec<Vec<ResultLine>>, args: &Args
                             }
                             td {
                                 background_color: "rgba({r1},{g1},0, 0.5)",
-                                perk_solver::result::format_float(line[0].prob_gizmo)
+                                {format_float(line[0].prob_gizmo)}
                             }
                             td {
                                 background_color: "rgba({r2},{g2},0, 0.5)",
-                                perk_solver::result::format_float(line[0].prob_attempt)
+                                {format_float(line[0].prob_attempt)}
                             }
                             td {
                                 background_color: "rgba({r3},{g3},0, 0.5)",
-                                perk_solver::result::format_price(line[0].price)
+                                {format_price(line[0].price)}
                             }
                         }
                     }
@@ -125,51 +128,49 @@ pub fn ResultTable<'a>(cx: Scope<'a>, result: &Vec<Vec<ResultLine>>, args: &Args
                         tr {
                             td {
                                 match args.sort_type {
-                                    SortType::Gizmo => perk_solver::result::format_float(best_wanted.prob_gizmo),
-                                    SortType::Attempt => perk_solver::result::format_float(best_wanted.prob_attempt),
-                                    SortType::Price => perk_solver::result::format_price(best_wanted.price),
+                                    SortType::Gizmo => format_float(best_wanted.prob_gizmo),
+                                    SortType::Attempt => format_float(best_wanted.prob_attempt),
+                                    SortType::Price => format_price(best_wanted.price),
                                 }
                             }
                             td { "{best_wanted.level}" }
                             td {
-                                MatCombinationList(cx, &best_wanted.mat_combination)
+                                {MatCombinationList(&best_wanted.mat_combination)}
                             }
                             td {
                                 a {
-                                    href: "{make_wiki_calc_link(&best_wanted.mat_combination, args.ancient, args.gizmo_type, best_wanted.level).as_str()}",
+                                    href: make_wiki_calc_link(&best_wanted.mat_combination, args.ancient, args.gizmo_type, best_wanted.level).as_str(),
                                     class: "calc-link",
                                     title: "Open on the wiki"
                                 }
                             }
                         }
                         if args.result_depth > 1 {
-                            rsx!(
+                            tr {
+                                th { colspan: 4, padding: "0", line_height: "1.5em", "Alts" }
+                            }
+                            for alt in perk_solver::result::find_best_alts(&result, args) {
                                 tr {
-                                    th { colspan: 4, padding: "0", line_height: "1.5em", "Alts" }
-                                }
-                                for alt in perk_solver::result::find_best_alts(&result, args) {
-                                    tr {
-                                        td {
-                                            match args.sort_type {
-                                                SortType::Gizmo => perk_solver::result::format_float(alt.prob_gizmo),
-                                                SortType::Attempt => perk_solver::result::format_float(alt.prob_attempt),
-                                                SortType::Price => perk_solver::result::format_price(alt.price),
-                                            }
+                                    td {
+                                        match args.sort_type {
+                                            SortType::Gizmo => format_float(alt.prob_gizmo),
+                                            SortType::Attempt => format_float(alt.prob_attempt),
+                                            SortType::Price => format_price(alt.price),
                                         }
-                                        td { "{alt.level}" }
-                                        td {
-                                            MatCombinationList(cx, &alt.mat_combination)
-                                        }
-                                        td {
-                                            a {
-                                                href: "{make_wiki_calc_link(&alt.mat_combination, args.ancient, args.gizmo_type, alt.level).as_str()}",
-                                                class: "calc-link",
-                                                title: "Open on the wiki"
-                                            }
+                                    }
+                                    td { "{alt.level}" }
+                                    td {
+                                        {MatCombinationList(&alt.mat_combination)}
+                                    }
+                                    td {
+                                        a {
+                                            href: make_wiki_calc_link(&alt.mat_combination, args.ancient, args.gizmo_type, alt.level).as_str(),
+                                            class: "calc-link",
+                                            title: "Open on the wiki"
                                         }
                                     }
                                 }
-                            )
+                            }
                         }
                     }
                     p {
@@ -199,29 +200,27 @@ pub fn ResultTable<'a>(cx: Scope<'a>, result: &Vec<Vec<ResultLine>>, args: &Args
                     }
                 }
             }
-        ))
+        }
     } else {
-        cx.render(rsx!(
-            "No material combination found that can produce this gizmo."
-        ))
+        rsx! { "No material combination found that can produce this gizmo." }
     }
 }
 
-fn MatCombinationList<'a>(cx: Scope<'a>, mat_combinaton: &[MaterialName]) -> Element<'a> {
-    let counts = mat_combinaton.iter().counts();
-    cx.render(rsx!(
-        for (i, mat) in mat_combinaton.iter().unique().enumerate() {
+fn MatCombinationList(mat_combination: &[MaterialName]) -> Element {
+    let counts = mat_combination.iter().counts();
+    rsx! {
+        for (i, mat) in mat_combination.iter().unique().enumerate() {
             if i > 0 {
-                rsx!(", ")
+                ", "
             }
             "{*counts.get(mat).unwrap()} × "
             if COMMON_MATERIALS.contains(mat) {
-                rsx!{"5 "}
+                "5 "
             }
-            WikiImage(cx, mat.to_str())
+            {WikiImage(mat.to_str())}
             "{mat}"
         }
-    ))
+    }
 }
 
 fn get_color(val: f64) -> (u8, u8, u8) {

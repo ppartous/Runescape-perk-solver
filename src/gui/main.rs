@@ -10,13 +10,13 @@ use std::time::Duration;
 
 use dioxus::prelude::*;
 use dioxus_desktop::tao::window::Icon;
-use dioxus_desktop::{Config, WindowBuilder};
+use dioxus_desktop::{Config, LogicalSize, WindowBuilder};
 
 use indicatif::HumanCount;
 use itertools::Itertools;
 use perk_solver::{component_prices, prelude::*, Solver, SolverMetadata};
 use strum::{EnumIter, IntoEnumIterator, IntoStaticStr};
-use strum_macros::EnumVariantNames;
+use strum_macros::VariantNames;
 use tokio::time;
 use wiki::WikiImage;
 
@@ -27,29 +27,30 @@ fn main() {
     let config = Config::new().with_window(
         WindowBuilder::default()
             .with_title(format!("Perk solver {}", env!("CARGO_PKG_VERSION")))
-            .with_inner_size(dioxus_desktop::LogicalSize::new(1100.0, 950.0))
+            .with_inner_size(LogicalSize::new(1100.0, 950.0))
             .with_resizable(true)
             .with_window_icon(Some(icon)),
     );
 
-    dioxus_desktop::launch_cfg(App, config);
+    LaunchBuilder::new().with_cfg(config).launch(App);
 }
 
-fn App(cx: Scope) -> Element {
-    let solver = use_ref(cx, || None::<SolverMetadata>);
-    let error = use_state(cx, || None);
-    let result = use_ref(cx, || None);
-    let progress = use_state(cx, || 0);
-    let start_time = use_state(cx, || None);
-    let end_time = use_state(cx, || None);
-    let tab_selection = use_state(cx, || TabSelection::Result);
-    let prices_status = use_state(cx, || None::<Result<component_prices::PriceSource, String>>);
+#[component]
+fn App() -> Element {
+    let mut solver = use_signal(|| None::<SolverMetadata>);
+    let mut error = use_signal(|| None);
+    let mut result = use_signal(|| None);
+    let mut progress = use_signal(|| 0);
+    let mut start_time = use_signal(|| None);
+    let mut end_time = use_signal(|| None);
+    let mut tab_selection = use_signal(|| TabSelection::Result);
+    let mut prices_status = use_signal(|| None::<Result<component_prices::PriceSource, String>>);
 
     let on_submit = move |ev: FormEvent| {
         if solver.read().is_some() && result.read().is_none() {
             solver
                 .write()
-                .as_ref()
+                .as_mut()
                 .unwrap()
                 .cancel_signal
                 .store(true, Ordering::Relaxed);
@@ -60,14 +61,14 @@ fn App(cx: Scope) -> Element {
             end_time.set(None);
             error.set(None);
 
-            match args::form_to_args(&ev.values) {
+            match args::form_to_args(&ev) {
                 Ok(args) => match Solver::new(args, Data::load()) {
                     Ok(s) => {
                         *solver.write() = Some(s.meta.clone());
                         progress.set(0);
                         start_time.set(Some(time::Instant::now()));
 
-                        cx.spawn({
+                        spawn({
                             to_owned![result, end_time];
                             async move {
                                 let res = tokio::task::spawn_blocking(move || s.run()).await;
@@ -76,7 +77,7 @@ fn App(cx: Scope) -> Element {
                             }
                         });
 
-                        cx.spawn({
+                        spawn({
                             to_owned![progress, solver, result];
                             async move {
                                 let mut interval = time::interval(Duration::from_millis(200));
@@ -94,7 +95,7 @@ fn App(cx: Scope) -> Element {
                                     }
                                 }
                             }
-                        })
+                        });
                     }
                     Err(err) => {
                         error.set(Some(err));
@@ -107,8 +108,8 @@ fn App(cx: Scope) -> Element {
         }
     };
 
-    use_future(cx, prices_status, |prices_status| async move {
-        if prices_status.get().is_none() {
+    use_resource(move || async move {
+        if prices_status.read().is_none() {
             let res = tokio::task::spawn_blocking(|| {
                 perk_solver::component_prices::load_component_prices(
                     &Args::default().price_file,
@@ -120,70 +121,64 @@ fn App(cx: Scope) -> Element {
         }
     });
 
-    cx.render(rsx!(
-        style { include_str!("./css/common.css") },
+    rsx! {
+        style { {include_str!("./css/common.css")} }
         args::ArgsForm {
             on_submit: on_submit,
             is_running: solver.read().is_some() && result.read().is_none()
-        },
+        }
         div {
             class: "tabber",
             for x in TabSelection::iter() {
                 button {
                     onclick: move |_| tab_selection.set(x),
-                    class: if *tab_selection.get() == x { "tab is-selected"} else { "tab" },
-                    Into::<&'static str>::into(x)
+                    class: if *tab_selection.read() == x { "tab is-selected"} else { "tab" },
+                    {Into::<&'static str>::into(x)}
                 }
             }
         }
         div {
             id: "content",
-            match tab_selection.get() {
-                TabSelection::Result => rsx!(
-                    if let Some(err) = error.get() {
-                        rsx!(
-                            div {
-                                class: "error",
-                                b { "Error: " },
-                                err.clone()
-                            }
-                        )
+            match tab_selection.read().cloned() {
+                TabSelection::Result => rsx! {
+                    if let Some(err) = error.read().cloned() {
+                        div {
+                            class: "error",
+                            b { "Error: " },
+                            {err}
+                        }
                     }
                     if let Some(solver) = solver.read().as_ref() {
-                        rsx!(
-                            MaterialsList(cx, solver),
-                            ProgressBar {
-                                val: *progress.get(),
-                                max: solver.total_combination_count,
-                                is_running: result.read().is_none(),
-                                ellapsed: if let Some(end_t) = end_time.get() {
-                                    end_t.duration_since(start_time.get().unwrap())
-                                } else {
-                                    start_time.get().unwrap().elapsed()
-                                }
+                        {MaterialsList(solver)},
+                        ProgressBar {
+                            val: *progress.read(),
+                            max: solver.total_combination_count,
+                            is_running: result.read().is_none(),
+                            ellapsed: if let Some(end_t) = end_time.read().as_ref() {
+                                end_t.duration_since(start_time.read().unwrap())
+                            } else {
+                                start_time.read().unwrap().elapsed()
                             }
-                            if let Some(result) = result.read().as_ref() {
-                                rsx!(
-                                    result::ResultTable(cx, result, &solver.args)
-                                )
-                            }
-                        )
+                        }
+                        if let Some(result) = result.read().as_ref() {
+                            {result::ResultTable(&result, &solver.args)}
+                        }
                     }
-                ),
-                TabSelection::FullResult => rsx!(
+                },
+                TabSelection::FullResult => rsx! {
                     if let Some(result) = result.read().as_ref() {
-                        rsx!(result::FullResultTable(cx, result))
+                        {result::FullResultTable(&result)}
                     }
-                ),
-                TabSelection::Prices => rsx!(
-                    prices_tab::PricesTab(cx, &prices_status)
-                )
+                },
+                TabSelection::Prices => rsx! {
+                    prices_tab::PricesTab { prices_status: prices_status }
+                }
             }
         }
-    ))
+    }
 }
 
-#[derive(EnumIter, EnumVariantNames, IntoStaticStr, Clone, Copy, PartialEq, Eq)]
+#[derive(EnumIter, VariantNames, IntoStaticStr, Clone, Copy, PartialEq, Eq)]
 enum TabSelection {
     Result,
     #[strum(serialize = "Full result")]
@@ -191,28 +186,22 @@ enum TabSelection {
     Prices,
 }
 
-#[inline_props]
-fn ProgressBar(
-    cx: Scope,
-    val: u64,
-    max: u64,
-    is_running: bool,
-    ellapsed: time::Duration,
-) -> Element<'a> {
-    let width_val = *val as f64 / *max as f64 * 100.0;
-    let val = HumanCount(*val);
-    let max = HumanCount(*max);
+#[component]
+fn ProgressBar(val: u64, max: u64, is_running: bool, ellapsed: time::Duration) -> Element {
+    let width_val = val as f64 / max as f64 * 100.0;
+    let val = HumanCount(val);
+    let max = HumanCount(max);
     let hours = ellapsed.as_secs() / 3600;
     let mins = (ellapsed.as_secs() / 60) % 60;
     let secs = ellapsed.as_secs() % 60;
 
-    cx.render(rsx!(
+    rsx!(
         div {
             class: "progressbar-wrapper",
             div {
                 class: "progressbar",
                 div {
-                    class: if *is_running { "progressbar-bg progress-bar-animated" } else {"progressbar-bg"},
+                    class: if is_running { "progressbar-bg progress-bar-animated" } else {"progressbar-bg"},
                     width: "{width_val}%",
                 }
             }
@@ -226,40 +215,38 @@ fn ProgressBar(
                 }
             }
         }
-    ))
+    )
 }
 
-fn MaterialsList<'a>(cx: Scope<'a>, solver: &SolverMetadata) -> Element<'a> {
-    cx.render(rsx!(
+fn MaterialsList(solver: &SolverMetadata) -> Element {
+    rsx! {
         div {
             class: "materials",
             b { "Materials: " }
             span {
                 for (i, mat) in solver.materials.conflict.iter().chain(&solver.materials.no_conflict).sorted().enumerate() {
                     if i > 0 {
-                        rsx!(", ")
+                        ", "
                     }
-                    WikiImage(cx, mat.to_str())
+                    {WikiImage(mat.to_str())}
                     "{mat}"
                 }
             }
         }
         if !solver.args.exclude.is_empty() {
-            rsx!(
-                div {
-                    class: "excluded-materials",
-                    b { "Excluded materials: " }
-                    span {
-                        for (i, mat) in solver.args.exclude.iter().enumerate() {
-                            if i > 0 {
-                                rsx!(", ")
-                            }
-                            WikiImage(cx, mat.to_str())
-                            "{mat}"
+            div {
+                class: "excluded-materials",
+                b { "Excluded materials: " }
+                span {
+                    for (i, mat) in solver.args.exclude.iter().enumerate() {
+                        if i > 0 {
+                            ", "
                         }
+                        {WikiImage(mat.to_str())}
+                        "{mat}"
                     }
                 }
-            )
+            }
         }
-    ))
+    }
 }

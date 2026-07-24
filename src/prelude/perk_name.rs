@@ -1,5 +1,5 @@
 use strum::{Display, EnumIter};
-use strum_macros::{EnumCount, EnumString, EnumVariantNames, IntoStaticStr};
+use strum_macros::{EnumCount, EnumString, IntoStaticStr, VariantNames};
 
 #[derive(
     Debug,
@@ -14,7 +14,7 @@ use strum_macros::{EnumCount, EnumString, EnumVariantNames, IntoStaticStr};
     Hash,
     EnumCount,
     EnumIter,
-    EnumVariantNames,
+    VariantNames,
     EnumString,
     IntoStaticStr,
 )]

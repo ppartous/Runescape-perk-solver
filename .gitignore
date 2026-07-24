@@ -1,5 +1,6 @@
 /target
 .vscode
+thumbs.db
 
 temp.lua
 temp.py

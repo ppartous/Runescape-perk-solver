@@ -9,14 +9,16 @@ fn wiki_image_link(name: &str) -> String {
     )
 }
 
-pub fn WikiImage<'a>(cx: Scope<'a>, name: &str) -> Element<'a> {
-    cx.render(rsx!(div {
-        class: "inline-mat-image",
-        img {
-            src: "{wiki_image_link(name)}",
-            title: "{name}",
+pub fn WikiImage(name: &str) -> Element {
+    rsx! {
+        div {
+            class: "inline-mat-image",
+            img {
+                src: "{wiki_image_link(name)}",
+                title: "{name}",
+            }
         }
-    }))
+    }
 }
 
 pub fn make_wiki_calc_link(
