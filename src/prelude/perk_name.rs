@@ -52,6 +52,7 @@ pub enum PerkName {
     EnhancedDevoted,
     EnhancedEfficient,
     Enlightened,
+    Equilibrium,
     Eruptive,
     Explosive,
     Fatiguing,

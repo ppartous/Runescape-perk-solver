@@ -131,6 +131,7 @@ fn mat_link_id(mat: MaterialName) -> &'static str {
         MaterialName::VintageComponents => "79",
         MaterialName::OffcutComponents => "80",
         MaterialName::ManufacturedComponents => "81",
+        MaterialName::EclipticComponents => "82",
         _ => "0",
     }
 }
