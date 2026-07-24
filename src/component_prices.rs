@@ -50,7 +50,7 @@ impl PriceMap {
         self.adjusted.insert(mat, adjusted_price);
     }
 
-    fn get_adjusted(&self, mat: MaterialName) -> f64 {
+    pub fn get_adjusted(&self, mat: MaterialName) -> f64 {
         *self.adjusted.get(mat)
     }
 

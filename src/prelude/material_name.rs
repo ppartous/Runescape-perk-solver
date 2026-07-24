@@ -223,10 +223,11 @@ impl FromStr for MaterialName {
 
     fn from_str(str: &str) -> Result<Self, Self::Err> {
         for mat in MaterialName::iter() {
-            if mat
-                .to_string()
-                .to_lowercase()
-                .contains(str.to_lowercase().as_str())
+            if str.trim().len() > 0
+                && mat
+                    .to_string()
+                    .to_lowercase()
+                    .contains(str.trim().to_lowercase().as_str())
             {
                 return Ok(mat);
             }

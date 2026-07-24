@@ -368,16 +368,25 @@ pub fn calc_gizmo_probabilities(
 ) -> Vec<Gizmo> {
     let perk_values = get_perk_values(data, input_materials, gizmo_type, is_ancient);
     let perk_values = calc_perk_rank_probabilities(data, &perk_values, is_ancient);
+    // println!("{:#?}", perk_values);
     let mut permutations = permutate_perk_ranks(&perk_values, None);
 
     for x in permutations.iter_mut() {
         jagex_sort::jagex_quicksort(x);
     }
+    // println!("{:#?}", permutations);
 
     let mut gizmo_arr: Vec<Gizmo> = vec![];
     for comb in permutations {
         let mut cost_thresholds = find_gizmo_cost_thresholds(&comb, budget.range.max);
         calc_probability_from_thresholds(&mut cost_thresholds, budget, comb.probability);
+        // println!(
+        //     "{{\n\t{}\n}}",
+        //     cost_thresholds
+        //         .iter()
+        //         .map(|x| format!("{:?}", x))
+        //         .join(",\n\t")
+        // );
 
         for gizmo in cost_thresholds {
             if gizmo.probability == 0.0 {
@@ -619,6 +628,7 @@ fn get_materials(
     let possible_materials = perk_one_mats
         .into_iter()
         .chain(perk_two_mats)
+        .chain(args.include.iter().copied())
         .unique()
         .sorted()
         .filter(|x| !args.exclude.iter().contains(x))

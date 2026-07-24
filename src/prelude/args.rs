@@ -60,6 +60,10 @@ pub enum Commands {
         #[arg(short, long, use_value_delimiter = true, value_delimiter = ',')]
         exclude: Vec<String>,
 
+        /// Comma separated list of material values to force include. Uses basic substring matching
+        #[arg(short, long, use_value_delimiter = true, value_delimiter = ',')]
+        include: Vec<String>,
+
         /// Sort the result on probability per consumed gizmo, probability per attempt, or on estimated price
         #[arg(value_enum, short, long, default_value_t = SortType::Price)]
         sort_type: SortType,
@@ -91,7 +95,6 @@ pub enum Commands {
 // ---------------------------------------------------------------------------------------------------------------------
 
 /// Single letter aliases allowed
-#[repr(C)]
 #[derive(Debug, Display, Copy, Clone, PartialEq, Eq, ValueEnum)]
 pub enum GizmoType {
     #[value(alias("w"))]
@@ -105,7 +108,6 @@ pub enum GizmoType {
 // ---------------------------------------------------------------------------------------------------------------------
 
 /// Single letter aliases allowed
-#[repr(C)]
 #[derive(Debug, Display, Copy, Clone, PartialEq, Eq, ValueEnum)]
 pub enum SortType {
     #[value(alias("g"))]
@@ -137,6 +139,7 @@ pub struct Args {
     pub rank_two: u8,
     pub fuzzy: bool,
     pub exclude: Vec<MaterialName>,
+    pub include: Vec<MaterialName>,
     pub sort_type: SortType,
     pub out_file: Option<String>,
     pub price_file: Option<String>,
@@ -153,6 +156,7 @@ impl Args {
             rank_two,
             fuzzy,
             exclude,
+            include,
             sort_type,
             out_file,
             price_file,
@@ -218,6 +222,21 @@ impl Args {
                 }
             }).flatten().collect_vec();
 
+            let include = include.iter().filter_map(|x| {
+                if x.is_empty() {
+                    return None;
+                }
+                let mat = MaterialName::iter().filter(|mat| {
+                    mat.to_string().to_lowercase().contains(x)
+                }).collect_vec();
+                if mat.is_empty() {
+                    print_warning(format!("Ignoring exclude filter '{}' because it does not match with any material", x.yellow()).as_str());
+                    None
+                } else {
+                    Some(mat)
+                }
+            }).flatten().collect_vec();
+
             let out_file = if out_file == "false" {
                 None
             } else {
@@ -241,6 +260,7 @@ impl Args {
                 fuzzy,
                 sort_type: *sort_type,
                 exclude,
+                include,
                 out_file,
                 price_file,
                 result_depth: *alt_count + 1,
@@ -264,6 +284,7 @@ impl Default for Args {
             rank_two: 0,
             fuzzy: false,
             exclude: vec![],
+            include: vec![],
             sort_type: SortType::Price,
             out_file: Some(String::from("out.csv")),
             price_file: Some(String::from("prices.txt")),

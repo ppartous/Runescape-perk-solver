@@ -191,6 +191,7 @@ pub fn form_to_args(values: &HashMap<String, String>) -> Result<Args, String> {
             rank_two,
             fuzzy: false,
             exclude,
+            include: vec![],
             sort_type,
             out_file: String::from("false"),
             price_file: Args::default().price_file.unwrap_or(String::from("false")),
