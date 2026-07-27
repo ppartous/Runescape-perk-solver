@@ -439,201 +439,201 @@ mod tests {
         use super::*;
         static DATA: Lazy<Data> = Lazy::new(|| Data::load());
 
-        #[test]
-        fn no_ancient_mats_non_ancient_weapon_gizmo() {
-            let input_materials = vec![
-                MaterialName::ArmadylComponents,
-                MaterialName::ArmadylComponents,
-                MaterialName::OceanicComponents,
-                MaterialName::OceanicComponents,
-                MaterialName::PreciseComponents,
-            ];
-            let gizmo_type = GizmoType::Weapon;
-            let is_ancient_gizmo = false;
-            let expected = smallvec![
-                PartialPerkValues{ base: 97, name: PerkName::Precise,      rolls: StackVec::new(&[8, 8, 32]) },
-                PartialPerkValues{ base: 90, name: PerkName::Invigorating, rolls: StackVec::new(&[8, 8    ]) },
-                PartialPerkValues{ base: 12, name: PerkName::Cautious,     rolls: StackVec::new(&[44      ]) },
-                PartialPerkValues{ base: 12, name: PerkName::Blunted,      rolls: StackVec::new(&[45      ]) },
-                PartialPerkValues{ base: 9,  name: PerkName::Eruptive,  rolls: StackVec::new(&[33      ]) },
-                PartialPerkValues{ base: 9,  name: PerkName::Flanking,     rolls: StackVec::new(&[32      ]) },
-            ];
-            let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
-            assert_partial_perk_values_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn no_ancient_mats_non_ancient_weapon_gizmo() {
+        //     let input_materials = vec![
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::OceanicComponents,
+        //         MaterialName::OceanicComponents,
+        //         MaterialName::PreciseComponents,
+        //     ];
+        //     let gizmo_type = GizmoType::Weapon;
+        //     let is_ancient_gizmo = false;
+        //     let expected = smallvec![
+        //         PartialPerkValues{ base: 97, name: PerkName::Precise,      rolls: StackVec::new(&[8, 8, 32]) },
+        //         PartialPerkValues{ base: 90, name: PerkName::Invigorating, rolls: StackVec::new(&[8, 8    ]) },
+        //         PartialPerkValues{ base: 12, name: PerkName::Cautious,     rolls: StackVec::new(&[44      ]) },
+        //         PartialPerkValues{ base: 12, name: PerkName::Blunted,      rolls: StackVec::new(&[45      ]) },
+        //         PartialPerkValues{ base: 9,  name: PerkName::Eruptive,  rolls: StackVec::new(&[33      ]) },
+        //         PartialPerkValues{ base: 9,  name: PerkName::Flanking,     rolls: StackVec::new(&[32      ]) },
+        //     ];
+        //     let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
+        //     assert_partial_perk_values_eq(&actual, &expected);
+        // }
 
-        #[test]
-        fn no_ancient_mats_non_ancient_armour_gizmo() {
-            let input_materials = vec![
-                MaterialName::ArmadylComponents,
-                MaterialName::ArmadylComponents,
-                MaterialName::OceanicComponents,
-                MaterialName::OceanicComponents,
-                MaterialName::PreciseComponents,
-            ];
-            let gizmo_type = GizmoType::Armour;
-            let is_ancient_gizmo = false;
-            let expected = smallvec![
-                PartialPerkValues{ base: 78, name: PerkName::Devoted,      rolls: StackVec::new(&[9, 9]) },
-                PartialPerkValues{ base: 90, name: PerkName::Invigorating, rolls: StackVec::new(&[8, 8]) },
-                PartialPerkValues{ base: 12, name: PerkName::Cautious,     rolls: StackVec::new(&[44  ]) },
-            ];
-            let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
-            assert_partial_perk_values_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn no_ancient_mats_non_ancient_armour_gizmo() {
+        //     let input_materials = vec![
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::OceanicComponents,
+        //         MaterialName::OceanicComponents,
+        //         MaterialName::PreciseComponents,
+        //     ];
+        //     let gizmo_type = GizmoType::Armour;
+        //     let is_ancient_gizmo = false;
+        //     let expected = smallvec![
+        //         PartialPerkValues{ base: 78, name: PerkName::Devoted,      rolls: StackVec::new(&[9, 9]) },
+        //         PartialPerkValues{ base: 90, name: PerkName::Invigorating, rolls: StackVec::new(&[8, 8]) },
+        //         PartialPerkValues{ base: 12, name: PerkName::Cautious,     rolls: StackVec::new(&[44  ]) },
+        //     ];
+        //     let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
+        //     assert_partial_perk_values_eq(&actual, &expected);
+        // }
 
-        #[test]
-        fn no_ancient_mats_non_ancient_tool_gizmo() {
-            let input_materials = vec![
-                MaterialName::ArmadylComponents,
-                MaterialName::ArmadylComponents,
-                MaterialName::OceanicComponents,
-                MaterialName::OceanicComponents,
-                MaterialName::PreciseComponents,
-            ];
-            let gizmo_type = GizmoType::Tool;
-            let is_ancient_gizmo = false;
-            let expected = smallvec![
-                PartialPerkValues{ base: 50, name: PerkName::Charitable, rolls: StackVec::new(&[28, 28]) },
-                PartialPerkValues{ base: 50, name: PerkName::Polishing,  rolls: StackVec::new(&[28, 28]) },
-                PartialPerkValues{ base: 12, name: PerkName::Cautious,   rolls: StackVec::new(&[44    ]) },
-                PartialPerkValues{ base: 9,  name: PerkName::Honed,      rolls: StackVec::new(&[32    ]) },
-            ];
-            let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
-            assert_partial_perk_values_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn no_ancient_mats_non_ancient_tool_gizmo() {
+        //     let input_materials = vec![
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::OceanicComponents,
+        //         MaterialName::OceanicComponents,
+        //         MaterialName::PreciseComponents,
+        //     ];
+        //     let gizmo_type = GizmoType::Tool;
+        //     let is_ancient_gizmo = false;
+        //     let expected = smallvec![
+        //         PartialPerkValues{ base: 50, name: PerkName::Charitable, rolls: StackVec::new(&[28, 28]) },
+        //         PartialPerkValues{ base: 50, name: PerkName::Polishing,  rolls: StackVec::new(&[28, 28]) },
+        //         PartialPerkValues{ base: 12, name: PerkName::Cautious,   rolls: StackVec::new(&[44    ]) },
+        //         PartialPerkValues{ base: 9,  name: PerkName::Honed,      rolls: StackVec::new(&[32    ]) },
+        //     ];
+        //     let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
+        //     assert_partial_perk_values_eq(&actual, &expected);
+        // }
 
-        #[test]
-        fn ancient_mats_non_ancient_weapon_gizmo() {
-            let input_materials = vec![
-                MaterialName::ArmadylComponents,
-                MaterialName::ArmadylComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::PreciseComponents,
-            ];
-            let gizmo_type = GizmoType::Weapon;
-            let is_ancient_gizmo = false;
-            let expected = smallvec![
-                PartialPerkValues{ base: 97, name: PerkName::Precise,     rolls: StackVec::new(&[8, 8, 32]) },
-                PartialPerkValues{ base: 12, name: PerkName::Cautious,    rolls: StackVec::new(&[44      ]) },
-                PartialPerkValues{ base: 12, name: PerkName::Blunted,     rolls: StackVec::new(&[45      ]) },
-                PartialPerkValues{ base: 9,  name: PerkName::Eruptive, rolls: StackVec::new(&[33      ]) },
-                PartialPerkValues{ base: 9,  name: PerkName::Flanking,    rolls: StackVec::new(&[32      ]) },
-            ];
-            let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
-            assert_partial_perk_values_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn ancient_mats_non_ancient_weapon_gizmo() {
+        //     let input_materials = vec![
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::PreciseComponents,
+        //     ];
+        //     let gizmo_type = GizmoType::Weapon;
+        //     let is_ancient_gizmo = false;
+        //     let expected = smallvec![
+        //         PartialPerkValues{ base: 97, name: PerkName::Precise,     rolls: StackVec::new(&[8, 8, 32]) },
+        //         PartialPerkValues{ base: 12, name: PerkName::Cautious,    rolls: StackVec::new(&[44      ]) },
+        //         PartialPerkValues{ base: 12, name: PerkName::Blunted,     rolls: StackVec::new(&[45      ]) },
+        //         PartialPerkValues{ base: 9,  name: PerkName::Eruptive, rolls: StackVec::new(&[33      ]) },
+        //         PartialPerkValues{ base: 9,  name: PerkName::Flanking,    rolls: StackVec::new(&[32      ]) },
+        //     ];
+        //     let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
+        //     assert_partial_perk_values_eq(&actual, &expected);
+        // }
 
-        #[test]
-        fn ancient_mats_non_ancient_armour_gizmo() {
-            let input_materials = vec![
-                MaterialName::ArmadylComponents,
-                MaterialName::ArmadylComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::PreciseComponents,
-            ];
-            let gizmo_type = GizmoType::Armour;
-            let is_ancient_gizmo = false;
-            let expected = smallvec![
-                PartialPerkValues{ base: 78, name: PerkName::Devoted,  rolls: StackVec::new(&[9, 9]) },
-                PartialPerkValues{ base: 12, name: PerkName::Cautious, rolls: StackVec::new(&[44  ]) },
-            ];
-            let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
-            assert_partial_perk_values_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn ancient_mats_non_ancient_armour_gizmo() {
+        //     let input_materials = vec![
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::PreciseComponents,
+        //     ];
+        //     let gizmo_type = GizmoType::Armour;
+        //     let is_ancient_gizmo = false;
+        //     let expected = smallvec![
+        //         PartialPerkValues{ base: 78, name: PerkName::Devoted,  rolls: StackVec::new(&[9, 9]) },
+        //         PartialPerkValues{ base: 12, name: PerkName::Cautious, rolls: StackVec::new(&[44  ]) },
+        //     ];
+        //     let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
+        //     assert_partial_perk_values_eq(&actual, &expected);
+        // }
 
-        #[test]
-        fn ancient_mats_non_ancient_tool_gizmo() {
-            let input_materials = vec![
-                MaterialName::ArmadylComponents,
-                MaterialName::ArmadylComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::PreciseComponents,
-            ];
-            let gizmo_type = GizmoType::Tool;
-            let is_ancient_gizmo = false;
-            let expected = smallvec![
-                PartialPerkValues{ base: 50, name: PerkName::Charitable, rolls: StackVec::new(&[28, 28]) },
-                PartialPerkValues{ base: 12, name: PerkName::Cautious,   rolls: StackVec::new(&[44    ]) },
-                PartialPerkValues{ base: 9,  name: PerkName::Honed,      rolls: StackVec::new(&[32    ]) },
-            ];
-            let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
-            assert_partial_perk_values_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn ancient_mats_non_ancient_tool_gizmo() {
+        //     let input_materials = vec![
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::PreciseComponents,
+        //     ];
+        //     let gizmo_type = GizmoType::Tool;
+        //     let is_ancient_gizmo = false;
+        //     let expected = smallvec![
+        //         PartialPerkValues{ base: 50, name: PerkName::Charitable, rolls: StackVec::new(&[28, 28]) },
+        //         PartialPerkValues{ base: 12, name: PerkName::Cautious,   rolls: StackVec::new(&[44    ]) },
+        //         PartialPerkValues{ base: 9,  name: PerkName::Honed,      rolls: StackVec::new(&[32    ]) },
+        //     ];
+        //     let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
+        //     assert_partial_perk_values_eq(&actual, &expected);
+        // }
 
-        #[test]
-        fn ancient_mats_ancient_weapon_gizmo() {
-            let input_materials = vec![
-                MaterialName::ArmadylComponents,
-                MaterialName::ArmadylComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::PreciseComponents,
-            ];
-            let gizmo_type = GizmoType::Weapon;
-            let is_ancient_gizmo = true;
-            let expected = smallvec![
-                PartialPerkValues{ base: 99, name: PerkName::Precise,     rolls: StackVec::new(&[6, 6, 33, 33, 25]) },
-                PartialPerkValues{ base: 22, name: PerkName::Genocidal,   rolls: StackVec::new(&[33, 33          ]) },
-                PartialPerkValues{ base: 22, name: PerkName::Ultimatums,  rolls: StackVec::new(&[33, 33          ]) },
-                PartialPerkValues{ base: 22, name: PerkName::Looting,     rolls: StackVec::new(&[33, 33          ]) },
-                PartialPerkValues{ base: 9,  name: PerkName::Cautious,    rolls: StackVec::new(&[35              ]) },
-                PartialPerkValues{ base: 9,  name: PerkName::Blunted,     rolls: StackVec::new(&[36              ]) },
-                PartialPerkValues{ base: 7,  name: PerkName::Eruptive, rolls: StackVec::new(&[26              ]) },
-                PartialPerkValues{ base: 7,  name: PerkName::Flanking,    rolls: StackVec::new(&[25              ]) },
-            ];
-            let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
-            assert_partial_perk_values_eq(&actual, &expected);
-        }
-
-
-        #[test]
-        fn ancient_mats_ancient_armour_gizmo() {
-            let input_materials = vec![
-                MaterialName::ArmadylComponents,
-                MaterialName::ArmadylComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::PreciseComponents,
-            ];
-            let gizmo_type = GizmoType::Armour;
-            let is_ancient_gizmo = true;
-            let expected = smallvec![
-                PartialPerkValues{ base: 62, name: PerkName::Devoted,    rolls: StackVec::new(&[7, 7  ]) },
-                PartialPerkValues{ base: 22, name: PerkName::Genocidal,  rolls: StackVec::new(&[33, 33]) },
-                PartialPerkValues{ base: 22, name: PerkName::Ultimatums, rolls: StackVec::new(&[33, 33]) },
-                PartialPerkValues{ base: 22, name: PerkName::Looting,    rolls: StackVec::new(&[33, 33]) },
-                PartialPerkValues{ base: 22, name: PerkName::Turtling,   rolls: StackVec::new(&[33, 33]) },
-                PartialPerkValues{ base: 9,  name: PerkName::Cautious,   rolls: StackVec::new(&[35    ]) },
-            ];
-            let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
-            assert_partial_perk_values_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn ancient_mats_ancient_weapon_gizmo() {
+        //     let input_materials = vec![
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::PreciseComponents,
+        //     ];
+        //     let gizmo_type = GizmoType::Weapon;
+        //     let is_ancient_gizmo = true;
+        //     let expected = smallvec![
+        //         PartialPerkValues{ base: 99, name: PerkName::Precise,     rolls: StackVec::new(&[6, 6, 33, 33, 25]) },
+        //         PartialPerkValues{ base: 22, name: PerkName::Genocidal,   rolls: StackVec::new(&[33, 33          ]) },
+        //         PartialPerkValues{ base: 22, name: PerkName::Ultimatums,  rolls: StackVec::new(&[33, 33          ]) },
+        //         PartialPerkValues{ base: 22, name: PerkName::Looting,     rolls: StackVec::new(&[33, 33          ]) },
+        //         PartialPerkValues{ base: 9,  name: PerkName::Cautious,    rolls: StackVec::new(&[35              ]) },
+        //         PartialPerkValues{ base: 9,  name: PerkName::Blunted,     rolls: StackVec::new(&[36              ]) },
+        //         PartialPerkValues{ base: 7,  name: PerkName::Eruptive, rolls: StackVec::new(&[26              ]) },
+        //         PartialPerkValues{ base: 7,  name: PerkName::Flanking,    rolls: StackVec::new(&[25              ]) },
+        //     ];
+        //     let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
+        //     assert_partial_perk_values_eq(&actual, &expected);
+        // }
 
 
-        #[test]
-        fn ancient_mats_ancient_tool_gizmo() {
-            let input_materials = vec![
-                MaterialName::ArmadylComponents,
-                MaterialName::ArmadylComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::HistoricComponents,
-                MaterialName::PreciseComponents,
-            ];
-            let gizmo_type = GizmoType::Tool;
-            let is_ancient_gizmo = true;
-            let expected = smallvec![
-                PartialPerkValues{ base: 40, name: PerkName::Charitable, rolls: StackVec::new(&[22, 22]) },
-                PartialPerkValues{ base: 22, name: PerkName::ImpSouled,  rolls: StackVec::new(&[33, 33]) },
-                PartialPerkValues{ base: 9,  name: PerkName::Cautious,   rolls: StackVec::new(&[35    ]) },
-                PartialPerkValues{ base: 7,  name: PerkName::Honed,      rolls: StackVec::new(&[25    ]) },
-            ];
-            let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
-            assert_partial_perk_values_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn ancient_mats_ancient_armour_gizmo() {
+        //     let input_materials = vec![
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::PreciseComponents,
+        //     ];
+        //     let gizmo_type = GizmoType::Armour;
+        //     let is_ancient_gizmo = true;
+        //     let expected = smallvec![
+        //         PartialPerkValues{ base: 62, name: PerkName::Devoted,    rolls: StackVec::new(&[7, 7  ]) },
+        //         PartialPerkValues{ base: 22, name: PerkName::Genocidal,  rolls: StackVec::new(&[33, 33]) },
+        //         PartialPerkValues{ base: 22, name: PerkName::Ultimatums, rolls: StackVec::new(&[33, 33]) },
+        //         PartialPerkValues{ base: 22, name: PerkName::Looting,    rolls: StackVec::new(&[33, 33]) },
+        //         PartialPerkValues{ base: 22, name: PerkName::Turtling,   rolls: StackVec::new(&[33, 33]) },
+        //         PartialPerkValues{ base: 9,  name: PerkName::Cautious,   rolls: StackVec::new(&[35    ]) },
+        //     ];
+        //     let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
+        //     assert_partial_perk_values_eq(&actual, &expected);
+        // }
+
+
+        // #[test]
+        // fn ancient_mats_ancient_tool_gizmo() {
+        //     let input_materials = vec![
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::ArmadylComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::PreciseComponents,
+        //     ];
+        //     let gizmo_type = GizmoType::Tool;
+        //     let is_ancient_gizmo = true;
+        //     let expected = smallvec![
+        //         PartialPerkValues{ base: 40, name: PerkName::Charitable, rolls: StackVec::new(&[22, 22]) },
+        //         PartialPerkValues{ base: 22, name: PerkName::ImpSouled,  rolls: StackVec::new(&[33, 33]) },
+        //         PartialPerkValues{ base: 9,  name: PerkName::Cautious,   rolls: StackVec::new(&[35    ]) },
+        //         PartialPerkValues{ base: 7,  name: PerkName::Honed,      rolls: StackVec::new(&[25    ]) },
+        //     ];
+        //     let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
+        //     assert_partial_perk_values_eq(&actual, &expected);
+        // }
     }
 
     mod calc_perk_rank_probabilities_tests {

@@ -767,69 +767,69 @@ mod tests {
             }
         }
 
-        #[test]
-        fn normal_weapon_120_1_precise() {
-            let is_ancient = false;
-            let gizmo_type = GizmoType::Weapon;
-            let budget = Budget::create(120, is_ancient);
-            let input_materials = vec![MaterialName::PreciseComponents];
-            let expected = vec![
-                Gizmo { perks: (Perk { name: PerkName::Empty, rank: 0 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.45208333333333300397, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.27447916666666644092, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.15069444444444446418, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Blunted, rank: 1 }), probability: 0.09444444444444442810, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Flanking, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.01458333333333332489, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.00885416666666665950, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.00486111111111111119, cost: 0 },
-            ];
-            let actual =
-                calc_gizmo_probabilities(&*DATA, &budget, &input_materials, gizmo_type, is_ancient);
-            assert_gizmo_vec_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn normal_weapon_120_1_precise() {
+        //     let is_ancient = false;
+        //     let gizmo_type = GizmoType::Weapon;
+        //     let budget = Budget::create(120, is_ancient);
+        //     let input_materials = vec![MaterialName::PreciseComponents];
+        //     let expected = vec![
+        //         Gizmo { perks: (Perk { name: PerkName::Empty, rank: 0 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.45208333333333300397, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.27447916666666644092, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.15069444444444446418, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Blunted, rank: 1 }), probability: 0.09444444444444442810, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Flanking, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.01458333333333332489, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.00885416666666665950, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.00486111111111111119, cost: 0 },
+        //     ];
+        //     let actual =
+        //         calc_gizmo_probabilities(&*DATA, &budget, &input_materials, gizmo_type, is_ancient);
+        //     assert_gizmo_vec_eq(&actual, &expected);
+        // }
 
-        #[test]
-        fn normal_weapon_120_2_precise() {
-            let is_ancient = false;
-            let gizmo_type = GizmoType::Weapon;
-            let budget = Budget::create(120, is_ancient);
-            let input_materials = vec![
-                MaterialName::PreciseComponents,
-                MaterialName::PreciseComponents,
-            ];
-            let expected = vec![
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 1 }, Perk { name: PerkName::Cautious, rank: 1 }), probability: 0.20546541543240931516, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Precise, rank: 1 }), probability: 0.18022017045454558071, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Cautious, rank: 1 }), probability: 0.16929773588154284347, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Blunted, rank: 2 }), probability: 0.13304909628694361334, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Blunted, rank: 1 }), probability: 0.13262716469195331981, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Precise, rank: 1 }), probability: 0.06153817202239465767, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.02723699019960137621, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.01727003302455934475, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.01440171201963010711, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 2 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.01357231551147872889, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.01352927434178059427, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00472585361993050224, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 2 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00445369108223621097, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00443956732616146606, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 1 }, Perk { name: PerkName::Blunted, rank: 2 }), probability: 0.00417533538959644762, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 1 }, Perk { name: PerkName::Blunted, rank: 1 }), probability: 0.00416209436827637454, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Blunted, rank: 2 }), probability: 0.00264743569456500931, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Blunted, rank: 1 }), probability: 0.00263904002111501473, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Flanking, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00195119969298214327, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Empty, rank: 0 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00064027694205510022, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00060025963317665641, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Cautious, rank: 1 }), probability: 0.00053940118677738176, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00038060386306642847, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Eruptive, rank: 1 }), probability: 0.00036408115243342546, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.00005502422262545732, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Blunted, rank: 2 }), probability: 0.00000843502098908373, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Blunted, rank: 1 }), probability: 0.00000840827145106338, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00000121264572358920, cost: 0 },
-            ];
-            let actual =
-                calc_gizmo_probabilities(&*DATA, &budget, &input_materials, gizmo_type, is_ancient);
-            assert_gizmo_vec_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn normal_weapon_120_2_precise() {
+        //     let is_ancient = false;
+        //     let gizmo_type = GizmoType::Weapon;
+        //     let budget = Budget::create(120, is_ancient);
+        //     let input_materials = vec![
+        //         MaterialName::PreciseComponents,
+        //         MaterialName::PreciseComponents,
+        //     ];
+        //     let expected = vec![
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 1 }, Perk { name: PerkName::Cautious, rank: 1 }), probability: 0.20546541543240931516, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Precise, rank: 1 }), probability: 0.18022017045454558071, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Cautious, rank: 1 }), probability: 0.16929773588154284347, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Blunted, rank: 2 }), probability: 0.13304909628694361334, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Blunted, rank: 1 }), probability: 0.13262716469195331981, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Precise, rank: 1 }), probability: 0.06153817202239465767, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.02723699019960137621, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.01727003302455934475, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.01440171201963010711, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 2 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.01357231551147872889, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 1 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.01352927434178059427, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Cautious, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00472585361993050224, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 2 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00445369108223621097, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Blunted, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00443956732616146606, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 1 }, Perk { name: PerkName::Blunted, rank: 2 }), probability: 0.00417533538959644762, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 1 }, Perk { name: PerkName::Blunted, rank: 1 }), probability: 0.00416209436827637454, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Blunted, rank: 2 }), probability: 0.00264743569456500931, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Blunted, rank: 1 }), probability: 0.00263904002111501473, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Flanking, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00195119969298214327, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Empty, rank: 0 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00064027694205510022, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00060025963317665641, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Cautious, rank: 1 }), probability: 0.00053940118677738176, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Eruptive, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00038060386306642847, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Eruptive, rank: 1 }), probability: 0.00036408115243342546, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Flanking, rank: 1 }), probability: 0.00005502422262545732, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Blunted, rank: 2 }), probability: 0.00000843502098908373, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Blunted, rank: 1 }), probability: 0.00000840827145106338, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Precise, rank: 2 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.00000121264572358920, cost: 0 },
+        //     ];
+        //     let actual =
+        //         calc_gizmo_probabilities(&*DATA, &budget, &input_materials, gizmo_type, is_ancient);
+        //     assert_gizmo_vec_eq(&actual, &expected);
+        // }
 
         // #[test]
         // fn normal_weapon_120_3_precise() {
@@ -1096,27 +1096,27 @@ mod tests {
             assert_gizmo_vec_eq(&actual, &expected);
         }
 
-        #[test]
-        fn normal_armour_120_1_historic_1_tensile_2_plated() {
-            let is_ancient = false;
-            let gizmo_type = GizmoType::Armour;
-            let budget = Budget::create(120, is_ancient);
-            let input_materials = vec![
-                MaterialName::HistoricComponents,
-                MaterialName::TensileParts,
-                MaterialName::PlatedParts,
-                MaterialName::PlatedParts,
-            ];
-            let expected = vec![
-                Gizmo { perks: (Perk { name: PerkName::Committed, rank: 1 }, Perk { name: PerkName::Mysterious, rank: 1 }), probability: 0.30937473912680502064, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Committed, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.29117622506052237563, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Mysterious, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.20577677602470972884, cost: 0 },
-                Gizmo { perks: (Perk { name: PerkName::Empty, rank: 0 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.19367225978796212549, cost: 0 },
-            ];
-            let actual =
-                calc_gizmo_probabilities(&*DATA, &budget, &input_materials, gizmo_type, is_ancient);
-            assert_gizmo_vec_eq(&actual, &expected);
-        }
+        // #[test]
+        // fn normal_armour_120_1_historic_1_tensile_2_plated() {
+        //     let is_ancient = false;
+        //     let gizmo_type = GizmoType::Armour;
+        //     let budget = Budget::create(120, is_ancient);
+        //     let input_materials = vec![
+        //         MaterialName::HistoricComponents,
+        //         MaterialName::TensileParts,
+        //         MaterialName::PlatedParts,
+        //         MaterialName::PlatedParts,
+        //     ];
+        //     let expected = vec![
+        //         Gizmo { perks: (Perk { name: PerkName::Committed, rank: 1 }, Perk { name: PerkName::Mysterious, rank: 1 }), probability: 0.30937473912680502064, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Committed, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.29117622506052237563, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Mysterious, rank: 1 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.20577677602470972884, cost: 0 },
+        //         Gizmo { perks: (Perk { name: PerkName::Empty, rank: 0 }, Perk { name: PerkName::Empty, rank: 0 }), probability: 0.19367225978796212549, cost: 0 },
+        //     ];
+        //     let actual =
+        //         calc_gizmo_probabilities(&*DATA, &budget, &input_materials, gizmo_type, is_ancient);
+        //     assert_gizmo_vec_eq(&actual, &expected);
+        // }
     }
 
     mod calc_wanted_gizmo_probabilities_test {

@@ -2843,27 +2843,27 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::Antitheism => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::Antitheism,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Antitheism,
-                            rank: 1,
-                            cost: 35,
-                            threshold: 50,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::Antitheism => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::Antitheism,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Antitheism,
+                //             rank: 1,
+                //             cost: 35,
+                //             threshold: 50,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::Biting => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -2909,59 +2909,59 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::Blunted => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::Blunted,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Blunted,
-                            rank: 1,
-                            cost: 30,
-                            threshold: 40,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Blunted,
-                            rank: 2,
-                            cost: 30,
-                            threshold: 70,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Blunted,
-                            rank: 3,
-                            cost: 30,
-                            threshold: 120,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Blunted,
-                            rank: 4,
-                            cost: 30,
-                            threshold: 155,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Blunted,
-                            rank: 5,
-                            cost: 30,
-                            threshold: 195,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::Blunted => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::Blunted,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Blunted,
+                //             rank: 1,
+                //             cost: 30,
+                //             threshold: 40,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Blunted,
+                //             rank: 2,
+                //             cost: 30,
+                //             threshold: 70,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Blunted,
+                //             rank: 3,
+                //             cost: 30,
+                //             threshold: 120,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Blunted,
+                //             rank: 4,
+                //             cost: 30,
+                //             threshold: 155,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Blunted,
+                //             rank: 5,
+                //             cost: 30,
+                //             threshold: 195,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::Brassican => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -3134,59 +3134,59 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::Butterfingers => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::Butterfingers,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Butterfingers,
-                            rank: 1,
-                            cost: 35,
-                            threshold: 50,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Butterfingers,
-                            rank: 2,
-                            cost: 65,
-                            threshold: 80,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Butterfingers,
-                            rank: 3,
-                            cost: 120,
-                            threshold: 130,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Butterfingers,
-                            rank: 4,
-                            cost: 160,
-                            threshold: 170,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Butterfingers,
-                            rank: 5,
-                            cost: 195,
-                            threshold: 210,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::Butterfingers => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::Butterfingers,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Butterfingers,
+                //             rank: 1,
+                //             cost: 35,
+                //             threshold: 50,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Butterfingers,
+                //             rank: 2,
+                //             cost: 65,
+                //             threshold: 80,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Butterfingers,
+                //             rank: 3,
+                //             cost: 120,
+                //             threshold: 130,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Butterfingers,
+                //             rank: 4,
+                //             cost: 160,
+                //             threshold: 170,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Butterfingers,
+                //             rank: 5,
+                //             cost: 195,
+                //             threshold: 210,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::Careless => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -3285,27 +3285,27 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::Cautious => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::Cautious,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Cautious,
-                            rank: 1,
-                            cost: 35,
-                            threshold: 45,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::Cautious => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::Cautious,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Cautious,
+                //             rank: 1,
+                //             cost: 35,
+                //             threshold: 45,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::Charitable => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -3351,43 +3351,43 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::Cheapskate => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::Cheapskate,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Cheapskate,
-                            rank: 1,
-                            cost: 20,
-                            threshold: 40,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Cheapskate,
-                            rank: 2,
-                            cost: 30,
-                            threshold: 70,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Cheapskate,
-                            rank: 3,
-                            cost: 40,
-                            threshold: 150,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::Cheapskate => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::Cheapskate,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Cheapskate,
+                //             rank: 1,
+                //             cost: 20,
+                //             threshold: 40,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Cheapskate,
+                //             rank: 2,
+                //             cost: 30,
+                //             threshold: 70,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Cheapskate,
+                //             rank: 3,
+                //             cost: 40,
+                //             threshold: 150,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::ClearHeaded => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -3433,64 +3433,64 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::Committed => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::Committed,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Committed,
-                            rank: 1,
-                            cost: 35,
-                            threshold: 45,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
-                PerkName::Confused => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::Confused,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Confused,
-                            rank: 1,
-                            cost: 20,
-                            threshold: 40,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Confused,
-                            rank: 2,
-                            cost: 30,
-                            threshold: 70,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Confused,
-                            rank: 3,
-                            cost: 40,
-                            threshold: 150,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::Committed => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::Committed,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Committed,
+                //             rank: 1,
+                //             cost: 35,
+                //             threshold: 45,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
+                // PerkName::Confused => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::Confused,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Confused,
+                //             rank: 1,
+                //             cost: 20,
+                //             threshold: 40,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Confused,
+                //             rank: 2,
+                //             cost: 30,
+                //             threshold: 70,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Confused,
+                //             rank: 3,
+                //             cost: 40,
+                //             threshold: 150,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::Crackling => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -3581,27 +3581,27 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::DemonBait => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::DemonBait,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::DemonBait,
-                            rank: 1,
-                            cost: 35,
-                            threshold: 45,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::DemonBait => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::DemonBait,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::DemonBait,
+                //             rank: 1,
+                //             cost: 35,
+                //             threshold: 45,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::DemonSlayer => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -3668,27 +3668,27 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::DragonBait => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::DragonBait,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::DragonBait,
-                            rank: 1,
-                            cost: 35,
-                            threshold: 45,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::DragonBait => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::DragonBait,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::DragonBait,
+                //             rank: 1,
+                //             cost: 35,
+                //             threshold: 45,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::DragonSlayer => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -4514,59 +4514,59 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::Inaccurate => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::Inaccurate,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Inaccurate,
-                            rank: 1,
-                            cost: 30,
-                            threshold: 40,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Inaccurate,
-                            rank: 2,
-                            cost: 30,
-                            threshold: 70,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Inaccurate,
-                            rank: 3,
-                            cost: 30,
-                            threshold: 120,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Inaccurate,
-                            rank: 4,
-                            cost: 30,
-                            threshold: 155,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Inaccurate,
-                            rank: 5,
-                            cost: 30,
-                            threshold: 195,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::Inaccurate => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::Inaccurate,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Inaccurate,
+                //             rank: 1,
+                //             cost: 30,
+                //             threshold: 40,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Inaccurate,
+                //             rank: 2,
+                //             cost: 30,
+                //             threshold: 70,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Inaccurate,
+                //             rank: 3,
+                //             cost: 30,
+                //             threshold: 120,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Inaccurate,
+                //             rank: 4,
+                //             cost: 30,
+                //             threshold: 155,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Inaccurate,
+                //             rank: 5,
+                //             cost: 30,
+                //             threshold: 195,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::Invigorating => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -4612,43 +4612,43 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::JunkFood => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::JunkFood,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::JunkFood,
-                            rank: 1,
-                            cost: 30,
-                            threshold: 40,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::JunkFood,
-                            rank: 2,
-                            cost: 30,
-                            threshold: 90,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::JunkFood,
-                            rank: 3,
-                            cost: 30,
-                            threshold: 180,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::JunkFood => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::JunkFood,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::JunkFood,
+                //             rank: 1,
+                //             cost: 30,
+                //             threshold: 40,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::JunkFood,
+                //             rank: 2,
+                //             cost: 30,
+                //             threshold: 90,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::JunkFood,
+                //             rank: 3,
+                //             cost: 30,
+                //             threshold: 180,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::Looting => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -4776,43 +4776,43 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::Mediocrity => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::Mediocrity,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Mediocrity,
-                            rank: 1,
-                            cost: 30,
-                            threshold: 40,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Mediocrity,
-                            rank: 2,
-                            cost: 30,
-                            threshold: 90,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Mediocrity,
-                            rank: 3,
-                            cost: 30,
-                            threshold: 180,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::Mediocrity => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::Mediocrity,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Mediocrity,
+                //             rank: 1,
+                //             cost: 30,
+                //             threshold: 40,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Mediocrity,
+                //             rank: 2,
+                //             cost: 30,
+                //             threshold: 90,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Mediocrity,
+                //             rank: 3,
+                //             cost: 30,
+                //             threshold: 180,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::Mobile => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -5194,27 +5194,27 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::Profane => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::Profane,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::Profane,
-                            rank: 1,
-                            cost: 35,
-                            threshold: 45,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::Profane => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::Profane,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::Profane,
+                //             rank: 1,
+                //             cost: 35,
+                //             threshold: 45,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::Prosper => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[
@@ -5908,27 +5908,27 @@ impl Data {
                         },
                     ])
                 },
-                PerkName::UndeadBait => PerkRanksData {
-                    doubleslot: false,
-                    ranks: StackVec::new(&[
-                        PerkRankValues {
-                            name: PerkName::UndeadBait,
-                            rank: 0,
-                            cost: 0,
-                            threshold: 0,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                        PerkRankValues {
-                            name: PerkName::UndeadBait,
-                            rank: 1,
-                            cost: 35,
-                            threshold: 45,
-                            ancient_only: false,
-                            doubleslot: false
-                        },
-                    ])
-                },
+                // PerkName::UndeadBait => PerkRanksData {
+                //     doubleslot: false,
+                //     ranks: StackVec::new(&[
+                //         PerkRankValues {
+                //             name: PerkName::UndeadBait,
+                //             rank: 0,
+                //             cost: 0,
+                //             threshold: 0,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //         PerkRankValues {
+                //             name: PerkName::UndeadBait,
+                //             rank: 1,
+                //             cost: 35,
+                //             threshold: 45,
+                //             ancient_only: false,
+                //             doubleslot: false
+                //         },
+                //     ])
+                // },
                 PerkName::UndeadSlayer => PerkRanksData {
                     doubleslot: false,
                     ranks: StackVec::new(&[

@@ -24,28 +24,19 @@ pub enum PerkName {
     Empty,
     Absorbative,
     Aftershock,
-    Antitheism,
     Biting,
-    Blunted,
     Brassican,
     Breakdown,
     BriefRespite,
     Bulwark,
-    Butterfingers,
     Careless,
     Caroming,
-    Cautious,
     Charitable,
-    Cheapskate,
     ClearHeaded,
-    Committed,
-    Confused,
     Crackling,
     CrystalShield,
-    DemonBait,
     DemonSlayer,
     Devoted,
-    DragonBait,
     DragonSlayer,
     Efficient,
     Energising,
@@ -67,13 +58,10 @@ pub enum PerkName {
     Honed,
     Impatient,
     ImpSouled,
-    Inaccurate,
     Invigorating,
-    JunkFood,
     Looting,
     Lucky,
     Lunging,
-    Mediocrity,
     Mobile,
     Mysterious,
     Naturalist,
@@ -83,7 +71,6 @@ pub enum PerkName {
     Precise,
     Preparation,
     Preservationist,
-    Profane,
     Prosper,
     Pyromaniac,
     Rapid,
@@ -106,7 +93,6 @@ pub enum PerkName {
     TrophyTaker,
     Turtling,
     Ultimatums,
-    UndeadBait,
     UndeadSlayer,
     Venomblood,
     WildRunes,
@@ -117,13 +103,13 @@ impl PerkName {
     pub const A: PerkName = PerkName::Absorbative;
     pub const B: PerkName = PerkName::Biting;
     pub const C: PerkName = PerkName::Caroming;
-    pub const D: PerkName = PerkName::DemonBait;
+    pub const D: PerkName = PerkName::Devoted;
     pub const E: PerkName = PerkName::Efficient;
     pub const F: PerkName = PerkName::Fatiguing;
     pub const G: PerkName = PerkName::Genocidal;
     pub const H: PerkName = PerkName::Hallucinogenic;
     pub const I: PerkName = PerkName::Impatient;
-    pub const J: PerkName = PerkName::JunkFood;
+    pub const J: PerkName = PerkName::ImpSouled;
     pub const L: PerkName = PerkName::Looting;
 }
 
