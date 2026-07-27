@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use clap::ValueEnum;
 use dioxus::prelude::*;
 use perk_solver::prelude::*;
@@ -5,6 +7,23 @@ use strum::VariantNames;
 
 #[component]
 pub fn ArgsForm(on_submit: EventHandler<FormEvent>, is_running: bool) -> Element {
+    let mut perk_one = use_signal(|| PerkName::Empty);
+    let rank_one = use_signal(|| String::new());
+    let mut perk_two = use_signal(|| PerkName::Empty);
+    let rank_two = use_signal(|| String::new());
+
+    let max_rank = |perk| Data::load().perks.get(perk).ranks.len() - 1;
+
+    let rank_input = move |perk, mut rank: Signal<String>, str: String| {
+        if perk == PerkName::Empty {
+            rank.set(String::new())
+        } else {
+            let value = str.parse::<usize>().unwrap_or(1);
+            let max_rank = max_rank(perk);
+            rank.set(value.min(max_rank).to_string())
+        }
+    };
+
     rsx! {
         form {
             id: "ArgsForm",
@@ -17,11 +36,23 @@ pub fn ArgsForm(on_submit: EventHandler<FormEvent>, is_running: bool) -> Element
                             select {
                                 name: "perk one",
                                 margin_right: "3px",
+                                oninput: move |ev| {
+                                    perk_one.set(PerkName::from_str(ev.value().as_str()).unwrap_or(PerkName::Empty));
+                                    rank_input(*perk_one.peek(), rank_one, rank_one.to_string());
+                                },
                                 for &x in PerkName::VARIANTS.iter() {
                                     option { value: x, {x} }
                                 }
                             }
-                            input { r#type: "number", name: "rank one", placeholder: "Rank", min: "1", max: "6" }
+                            input {
+                                r#type: "number",
+                                name: "rank one",
+                                placeholder: "Rank",
+                                oninput: move |ev| rank_input(*perk_one.read(), rank_one, ev.value()),
+                                min: "1",
+                                max: max_rank(*perk_one.read()),
+                                value: rank_one
+                            }
                         }
                     }
                     tr {
@@ -30,11 +61,23 @@ pub fn ArgsForm(on_submit: EventHandler<FormEvent>, is_running: bool) -> Element
                             select {
                                 name: "perk two",
                                 margin_right: "3px",
+                                oninput: move |ev| {
+                                    perk_two.set(PerkName::from_str(ev.value().as_str()).unwrap_or(PerkName::Empty));
+                                    rank_input(*perk_two.peek(), rank_two, rank_two.to_string());
+                                },
                                 for &x in ["Any"].iter().chain(PerkName::VARIANTS) {
                                     option { value: x, {x} }
                                 }
                             }
-                            input { r#type: "number", name: "rank two", placeholder: "Rank", min: "1", max: "6" }
+                            input {
+                                r#type: "number",
+                                name: "rank two",
+                                placeholder: "Rank",
+                                oninput: move |ev| rank_input(*perk_two.read(), rank_two, ev.value()),
+                                min: "1",
+                                max: max_rank(*perk_two.read()),
+                                value: rank_two
+                            }
                         }
                     }
                     tr {
@@ -116,7 +159,7 @@ pub fn ArgsForm(on_submit: EventHandler<FormEvent>, is_running: bool) -> Element
                             "Force include:"
                         }
                         td {
-                            input { r#type: "text", name: "exclude filter", placeholder: "e.g.: noxious, direct" }
+                            input { r#type: "text", name: "include extra", placeholder: "e.g.: noxious, direct" }
                         }
                     }
                     tr {

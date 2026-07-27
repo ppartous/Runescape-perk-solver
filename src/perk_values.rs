@@ -401,18 +401,18 @@ mod tests {
     use once_cell::sync::Lazy;
     use crate::utils::{check_len, check_index, check_index_relative};
 
-    fn assert_partial_perk_values_eq(actual: &PartialPerkValuesVec, expected: &PartialPerkValuesVec) {
-        check_len(actual, expected);
+    // fn assert_partial_perk_values_eq(actual: &PartialPerkValuesVec, expected: &PartialPerkValuesVec) {
+    //     check_len(actual, expected);
 
-        for (i, (acc, exp)) in actual.iter().zip(expected).enumerate() {
-            check_index(acc.name, exp.name, i, "name", actual, expected);
-            check_index(acc.base, exp.base, i, "base", actual, expected);
+    //     for (i, (acc, exp)) in actual.iter().zip(expected).enumerate() {
+    //         check_index(acc.name, exp.name, i, "name", actual, expected);
+    //         check_index(acc.base, exp.base, i, "base", actual, expected);
 
-            for (x, y) in acc.rolls.iter().zip_eq(&exp.rolls) {
-                check_index(*x, *y, i, "rolls", actual, expected);
-            }
-        }
-    }
+    //         for (x, y) in acc.rolls.iter().zip_eq(&exp.rolls) {
+    //             check_index(*x, *y, i, "rolls", actual, expected);
+    //         }
+    //     }
+    // }
 
     fn assert_perk_values_eq(actual: &PerkValuesVec, expected: &PerkValuesVec) {
         check_len(actual, expected);
@@ -435,9 +435,9 @@ mod tests {
         }
     }
 
-    mod get_perk_values_tests {
-        use super::*;
-        static DATA: Lazy<Data> = Lazy::new(|| Data::load());
+    // mod get_perk_values_tests {
+    //     use super::*;
+    //     static DATA: Lazy<Data> = Lazy::new(|| Data::load());
 
         // #[test]
         // fn no_ancient_mats_non_ancient_weapon_gizmo() {
@@ -634,7 +634,7 @@ mod tests {
         //     let actual = get_perk_values(&*DATA, &input_materials, gizmo_type, is_ancient_gizmo);
         //     assert_partial_perk_values_eq(&actual, &expected);
         // }
-    }
+    // }
 
     mod calc_perk_rank_probabilities_tests {
         use crate::{stack_map::StackMap, stack_vec::StackVec};
