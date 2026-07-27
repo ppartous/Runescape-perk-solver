@@ -24,13 +24,12 @@ fn main() {
     colored::control::set_override(false); // Disable colored error message strings
     let icon = Icon::from_rgba(include_bytes!("../../images/icon.bin").to_vec(), 32, 32).unwrap();
 
-    let config = Config::new().with_window(
-        WindowBuilder::default()
-            .with_title(format!("Perk solver {}", env!("CARGO_PKG_VERSION")))
-            .with_inner_size(LogicalSize::new(1100.0, 950.0))
-            .with_resizable(true)
-            .with_window_icon(Some(icon)),
-    );
+    let window = WindowBuilder::default()
+        .with_title(format!("Perk solver {}", env!("CARGO_PKG_VERSION")))
+        .with_inner_size(LogicalSize::new(1100.0, 950.0))
+        .with_resizable(true)
+        .with_window_icon(Some(icon));
+    let config = Config::new().with_window(window).with_menu(None);
 
     LaunchBuilder::new().with_cfg(config).launch(App);
 }

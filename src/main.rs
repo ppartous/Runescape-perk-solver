@@ -3,7 +3,7 @@ use clap::Parser;
 use itertools::Itertools;
 use perk_solver::{
     calc_gizmo_probabilities,
-    component_prices::{load_component_prices, PRICES},
+    // component_prices::{load_component_prices, PRICES},
     perk_solver,
     prelude::*,
 };
@@ -12,7 +12,7 @@ use std::str::FromStr;
 fn main() {
     #[cfg(feature = "precise-time")]
     let timer = howlong::HighResolutionTimer::new();
-    temp();
+    // temp();
     let cli = Cli::parse();
 
     match cli.command {
@@ -76,37 +76,37 @@ fn perk_to_string(data: &Data, perk: PerkName, rank: u8) -> String {
     }
 }
 
-fn temp() {
-    let data = Data::load();
-    load_component_prices(&None, true).ok();
-    let mut tiebreakers = vec![];
-    for (mat, mat_data) in data.comps.iter() {
-        if mat_data.weapon.len() == 0 {
-            continue;
-        }
-        let mut good = true;
-        for compval in mat_data.weapon.iter() {
-            if data.perks.get(compval.perk).ranks[1].threshold
-                < (compval.base as u16 + compval.roll as u16)
-            {
-                good = false;
-            }
-        }
-        if good {
-            tiebreakers.push((
-                mat,
-                mat_data.weapon.len(),
-                PRICES.read().unwrap().as_ref().unwrap().get_adjusted(mat) as usize,
-            ));
-        }
-    }
-    tiebreakers.sort_by(|x, y| {
-        if x.1 == y.1 {
-            x.2.cmp(&y.2)
-        } else {
-            x.1.cmp(&y.1)
-        }
-    });
-    tiebreakers = tiebreakers.into_iter().unique_by(|x| x.1).collect_vec();
-    println!("{:#?}", tiebreakers);
-}
+// fn temp() {
+//     let data = Data::load();
+//     load_component_prices(&None, true).ok();
+//     let mut tiebreakers = vec![];
+//     for (mat, mat_data) in data.comps.iter() {
+//         if mat_data.weapon.len() == 0 {
+//             continue;
+//         }
+//         let mut good = true;
+//         for compval in mat_data.weapon.iter() {
+//             if data.perks.get(compval.perk).ranks[1].threshold
+//                 < (compval.base as u16 + compval.roll as u16)
+//             {
+//                 good = false;
+//             }
+//         }
+//         if good {
+//             tiebreakers.push((
+//                 mat,
+//                 mat_data.weapon.len(),
+//                 PRICES.read().unwrap().as_ref().unwrap().get_adjusted(mat) as usize,
+//             ));
+//         }
+//     }
+//     tiebreakers.sort_by(|x, y| {
+//         if x.1 == y.1 {
+//             x.2.cmp(&y.2)
+//         } else {
+//             x.1.cmp(&y.1)
+//         }
+//     });
+//     tiebreakers = tiebreakers.into_iter().unique_by(|x| x.1).collect_vec();
+//     println!("{:#?}", tiebreakers);
+// }

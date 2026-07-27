@@ -189,8 +189,8 @@ pub fn form_to_args(ev: &FormEvent) -> Result<Args, String> {
 
     let cli = Cli {
         ancient: get_form_value(ev, "ancient")
-            .unwrap_or(String::from("false"))
-            .eq("true"),
+            .unwrap_or(String::from("off"))
+            .eq("on"),
         gizmo_type,
         invention_level,
         command: Commands::Gizmo {
@@ -206,8 +206,8 @@ pub fn form_to_args(ev: &FormEvent) -> Result<Args, String> {
             price_file: Args::default().price_file.unwrap_or(String::from("false")),
             alt_count,
             limit_cpu: get_form_value(ev, "limit CPU")
-                .unwrap_or(String::from("false"))
-                .eq("true"),
+                .unwrap_or(String::from("off"))
+                .eq("on"),
         },
     };
     Args::create(&cli)
