@@ -1,8 +1,8 @@
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 [package]
 name = "perk_solver"
-version = "1.8.1"
-edition = "2021"
+version = "1.9.0"
+edition = "2024"
 authors = ["Pieter Partous <pieter.partous@outlook.com>"]
 description = "Finds optimal material combination for a given gizmo"
 repository = "https://github.com/CephHunter/Runescape-perk-solver"

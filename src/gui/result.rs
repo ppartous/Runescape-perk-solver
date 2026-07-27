@@ -1,4 +1,4 @@
-use crate::wiki::{make_wiki_calc_link, WikiImage};
+use crate::wiki::{WikiImage, make_wiki_calc_link};
 use dioxus::prelude::*;
 use itertools::Itertools;
 use perk_solver::{
@@ -84,6 +84,7 @@ pub fn ResultTable(result: &Vec<Vec<ResultLine>>, args: &Args) -> Element {
                             get_color(x[0].prob_attempt / best_attempt_prob),
                             get_color(best_price / x[0].price),
                         ))
+                        .rev()
                     {
                         tr {
                             td {

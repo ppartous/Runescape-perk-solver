@@ -114,14 +114,17 @@ mod utils;
 use colored::Colorize;
 use component_prices::{load_component_prices, set_shell_price};
 use gizmo_cost_thresholds::*;
-use indicatif::{ProgressBar, ProgressStyle};
+
 use itertools::Itertools;
 use perk_values::*;
 pub use prelude::*;
-use smallvec::{smallvec, SmallVec};
+use smallvec::{SmallVec, smallvec};
 use std::cmp::{self, Ord, PartialOrd};
 use std::sync::atomic::{self, Ordering::Relaxed};
-use std::sync::{mpsc, Arc};
+use std::sync::{
+    Arc,
+    mpsc::{self, SyncSender},
+};
 use std::thread;
 use std::time::Duration;
 use threadpool::ThreadPool;
@@ -144,7 +147,11 @@ pub struct Solver {
 }
 
 impl Solver {
-    pub fn new(args: Args, data: Data) -> Result<Solver, String> {
+    pub fn new(
+        args: Args,
+        data: Data,
+        inter_result_tx: Option<SyncSender<Vec<Vec<ResultLine>>>>,
+    ) -> Result<Solver, String> {
         let args = Arc::new(args);
         let data = Arc::new(data);
         let wanted_gizmo = Gizmo {
@@ -171,13 +178,13 @@ impl Solver {
             args.ancient,
         );
         let bar_progress = Arc::new(atomic::AtomicU64::new(0));
-        let (result_tx, result_rx) = mpsc::sync_channel::<Vec<ResultLine>>(1000);
-        let result_handler = result::result_handler(args.clone(), result_rx);
+        let (raw_result_tx, raw_result_rx) = mpsc::sync_channel(1000);
+        let result_handler = result::result_handler(args.clone(), raw_result_rx, inter_result_tx);
         let cancel_signal = Arc::new(atomic::AtomicBool::new(false));
 
         Ok(Solver {
             wanted_gizmo,
-            result_tx: Some(result_tx),
+            result_tx: Some(raw_result_tx),
             result_handler,
             data,
             meta: SolverMetadata {
@@ -319,43 +326,6 @@ impl Solver {
         self.result_tx.take();
         self.result_handler.join().unwrap()
     }
-}
-
-pub fn perk_solver(args: Args) {
-    let data = Data::load();
-    let solver = Solver::new(args, data).unwrap_or_else(|err| utils::print_error(err.as_str()));
-    let meta = solver.meta.clone();
-    println!("{}\n", meta.args.as_ref());
-    println!("{}\n", meta.materials);
-
-    // let x = setupData.bar_progress.clone();
-    let bar_handler = thread::spawn(move || {
-        let bar = ProgressBar::new(meta.total_combination_count);
-        bar.set_style(
-            ProgressStyle::with_template(
-                "[{elapsed_precise}] {bar:60} {human_pos}/{human_len} ({percent}%)",
-            )
-            .unwrap(),
-        );
-        let interval = Duration::from_millis(100);
-
-        loop {
-            std::thread::sleep(interval);
-            bar.set_position(meta.bar_progress.load(Relaxed));
-            if meta.bar_progress.load(Relaxed) == meta.total_combination_count {
-                bar.finish();
-                break;
-            }
-        }
-    });
-
-    let best_per_level = solver.run();
-
-    bar_handler.join().ok();
-    println!("\n");
-
-    result::print_result(&best_per_level, &meta.args);
-    result::write_best_mats_to_file(&best_per_level, &meta.args);
 }
 
 /// Returns a vector of all possible gizmos and their probabilities

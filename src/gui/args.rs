@@ -106,7 +106,7 @@ pub fn ArgsForm(on_submit: EventHandler<FormEvent>, is_running: bool) -> Element
                         tr {
                             td {
                                 colspan: "2",
-                                input { r#type: "radio", name: "gizmo type", id: x, value: x, class: "form-check-input" }
+                                input { r#type: "radio", name: "gizmo type", id: x, value: x, class: "form-check-input", checked: x == "Weapon" }
                                 label { r#for: x, {x} }
                             }
                         }

@@ -5,7 +5,7 @@ mod prices_tab;
 mod result;
 mod wiki;
 
-use std::sync::atomic::Ordering;
+use std::sync::{atomic::Ordering, mpsc};
 use std::time::Duration;
 
 use dioxus::prelude::*;
@@ -14,7 +14,7 @@ use dioxus_desktop::{Config, LogicalSize, WindowBuilder};
 
 use indicatif::HumanCount;
 use itertools::Itertools;
-use perk_solver::{component_prices, prelude::*, Solver, SolverMetadata};
+use perk_solver::{Solver, SolverMetadata, component_prices, prelude::*};
 use strum::{EnumIter, IntoEnumIterator, IntoStaticStr};
 use strum_macros::VariantNames;
 use tokio::time;
@@ -46,7 +46,7 @@ fn App() -> Element {
     let mut prices_status = use_signal(|| None::<Result<component_prices::PriceSource, String>>);
 
     let on_submit = move |ev: FormEvent| {
-        if solver.read().is_some() && result.read().is_none() {
+        if solver.read().is_some() && end_time.read().is_none() {
             solver
                 .write()
                 .as_mut()
@@ -59,9 +59,10 @@ fn App() -> Element {
             start_time.set(None);
             end_time.set(None);
             error.set(None);
+            let (inter_result_tx, inter_result_rx) = mpsc::sync_channel(1);
 
             match args::form_to_args(&ev) {
-                Ok(args) => match Solver::new(args, Data::load()) {
+                Ok(args) => match Solver::new(args, Data::load(), Some(inter_result_tx)) {
                     Ok(s) => {
                         *solver.write() = Some(s.meta.clone());
                         progress.set(0);
@@ -77,7 +78,7 @@ fn App() -> Element {
                         });
 
                         spawn({
-                            to_owned![progress, solver, result];
+                            to_owned![progress, solver, result, end_time];
                             async move {
                                 let mut interval = time::interval(Duration::from_millis(200));
                                 loop {
@@ -89,8 +90,11 @@ fn App() -> Element {
                                             break;
                                         }
                                     }
-                                    if result.read().is_some() {
+                                    if end_time.read().is_some() {
                                         break;
+                                    }
+                                    if let Ok(res) = inter_result_rx.try_recv() {
+                                        *result.write() = Some(res);
                                     }
                                 }
                             }
