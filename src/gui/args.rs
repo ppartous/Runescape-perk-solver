@@ -18,7 +18,7 @@ pub fn ArgsForm(on_submit: EventHandler<FormEvent>, is_running: bool) -> Element
         if perk == PerkName::Empty {
             rank.set(String::new())
         } else {
-            let value = str.parse::<usize>().unwrap_or(1);
+            let value = str.parse::<usize>().unwrap_or(10);
             let max_rank = max_rank(perk);
             rank.set(value.min(max_rank).to_string())
         }
@@ -165,6 +165,16 @@ pub fn ArgsForm(on_submit: EventHandler<FormEvent>, is_running: bool) -> Element
                     tr {
                         th {
                             class: "help",
+                            title: "Add some materials that could potentially change the unstable sorting Jagex uses into a more favourable order.",
+                            "Include tiebreakers:"
+                        }
+                        td {
+                            input { r#type: "checkbox", name: "tiebreakers", checked: "true" }
+                        }
+                    }
+                    tr {
+                        th {
+                            class: "help",
                             title: "Limit the number of threads used to 80% of the amount available on the system rounded down.",
                             "Limit CPU usage:"
                         }
@@ -229,11 +239,18 @@ pub fn form_to_args(ev: &FormEvent) -> Result<Args, String> {
     let alt_count = get_form_value(ev, "alt count")
         .map(|x| x.parse().unwrap_or(0))
         .unwrap_or(0);
+    let ancient = get_form_value(ev, "ancient")
+        .unwrap_or(String::from("off"))
+        .eq("on");
+    let limit_cpu = get_form_value(ev, "limit CPU")
+        .unwrap_or(String::from("off"))
+        .eq("on");
+    let include_tiebreakers = get_form_value(ev, "tiebreakers")
+        .unwrap_or(String::from("off"))
+        .eq("on");
 
     let cli = Cli {
-        ancient: get_form_value(ev, "ancient")
-            .unwrap_or(String::from("off"))
-            .eq("on"),
+        ancient,
         gizmo_type,
         invention_level,
         command: Commands::Gizmo {
@@ -248,9 +265,8 @@ pub fn form_to_args(ev: &FormEvent) -> Result<Args, String> {
             out_file: String::from("false"),
             price_file: Args::default().price_file.unwrap_or(String::from("false")),
             alt_count,
-            limit_cpu: get_form_value(ev, "limit CPU")
-                .unwrap_or(String::from("off"))
-                .eq("on"),
+            limit_cpu,
+            include_tiebreakers,
         },
     };
     Args::create(&cli)

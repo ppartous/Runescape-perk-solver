@@ -168,9 +168,9 @@ impl Solver {
             ..Default::default()
         };
         validate_input(&args, wanted_gizmo, &data)?;
-        let materials = get_materials(&args, &data, wanted_gizmo)?;
         load_component_prices(&args.price_file, false)?;
         set_shell_price(args.gizmo_type, args.ancient);
+        let materials = get_materials(&args, &data, wanted_gizmo)?;
         let materials = Arc::new(split_materials(&args, &data, wanted_gizmo, materials));
         let total_combination_count = calc_combination_count(
             materials.conflict.len(),
@@ -326,6 +326,50 @@ impl Solver {
         self.result_tx.take();
         self.result_handler.join().unwrap()
     }
+}
+
+pub fn get_tiebreaker_materials(data: &Data, gizmo_type: GizmoType) -> Vec<MaterialName> {
+    let mut tiebreakers = vec![];
+
+    for (mat, mat_data) in data.comps.iter() {
+        if mat_data[gizmo_type].len() == 0 {
+            continue;
+        }
+        let mut good = true;
+        for compval in mat_data[gizmo_type].iter() {
+            if data.perks.get(compval.perk).ranks[1].threshold
+                < (compval.base as u16 + compval.roll as u16)
+            {
+                good = false;
+            }
+        }
+        if good {
+            tiebreakers.push((
+                mat,
+                mat_data[gizmo_type].len(),
+                component_prices::PRICES
+                    .read()
+                    .unwrap()
+                    .as_ref()
+                    .unwrap()
+                    .get_adjusted(mat) as usize,
+            ));
+        }
+    }
+
+    tiebreakers.sort_by(|(_, l_perk_count, l_price), (_, r_perk_count, r_price)| {
+        if l_perk_count == r_perk_count {
+            l_price.cmp(r_price)
+        } else {
+            l_perk_count.cmp(r_perk_count)
+        }
+    });
+
+    tiebreakers
+        .into_iter()
+        .unique_by(|(_, perk_count, _)| *perk_count)
+        .map(|(mat_name, _, _)| mat_name)
+        .collect_vec()
 }
 
 /// Returns a vector of all possible gizmos and their probabilities
@@ -595,10 +639,17 @@ fn get_materials(
         ));
     }
 
+    let tiebreakers = if args.include_tiebreakers {
+        get_tiebreaker_materials(data, args.gizmo_type)
+    } else {
+        vec![]
+    };
+
     let possible_materials = perk_one_mats
         .into_iter()
         .chain(perk_two_mats)
         .chain(args.include.iter().copied())
+        .chain(tiebreakers.iter().copied())
         .unique()
         .sorted()
         .filter(|x| !args.exclude.iter().contains(x))

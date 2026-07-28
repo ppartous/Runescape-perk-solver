@@ -1,4 +1,4 @@
-use crate::{utils::*, MaterialName, PerkName};
+use crate::{MaterialName, PerkName, utils::*};
 use clap::{Parser, Subcommand, ValueEnum};
 use colored::*;
 use derive_more::Display;
@@ -83,6 +83,10 @@ pub enum Commands {
         /// Limit the number of threads used to 1 less than the amount available on the system
         #[arg(long = "limit-cpu", default_value_t = true)]
         limit_cpu: bool,
+
+        /// Add some materials that could potentially change the unstable sorting Jagex uses into a more favourable order
+        #[arg(long = "tiebreakers", default_value_t = true)]
+        include_tiebreakers: bool,
     },
     /// Show the gizmo probabilities for a given material combination
     MaterialInput {
@@ -145,6 +149,7 @@ pub struct Args {
     pub price_file: Option<String>,
     pub result_depth: u8,
     pub limit_cpu: bool,
+    pub include_tiebreakers: bool,
 }
 
 impl Args {
@@ -162,6 +167,7 @@ impl Args {
             price_file,
             alt_count,
             limit_cpu,
+            include_tiebreakers,
         } = &cli.command
         {
             let invention_level = match cli.invention_level.len() {
@@ -178,7 +184,7 @@ impl Args {
                     return Err(format!(
                         "Perk '{}' does not exist.",
                         perk.to_string().yellow()
-                    ))
+                    ));
                 }
             };
 
@@ -193,7 +199,7 @@ impl Args {
                             return Err(format!(
                                 "Perk '{}' does not exist.",
                                 perk.to_string().yellow()
-                            ))
+                            ));
                         }
                     }
                 }
@@ -265,6 +271,7 @@ impl Args {
                 price_file,
                 result_depth: *alt_count + 1,
                 limit_cpu: *limit_cpu,
+                include_tiebreakers: *include_tiebreakers,
             })
         } else {
             Err("Bad command".to_string())
@@ -290,6 +297,7 @@ impl Default for Args {
             price_file: Some(String::from("prices.txt")),
             result_depth: 1,
             limit_cpu: false,
+            include_tiebreakers: true,
         }
     }
 }

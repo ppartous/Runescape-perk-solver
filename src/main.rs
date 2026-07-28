@@ -11,14 +11,13 @@ use perk_solver::{
     result::{self, format_float, format_price},
 };
 use std::str::FromStr;
-use std::sync::atomic::{self, Ordering::Relaxed};
+use std::sync::atomic::Ordering::Relaxed;
 use std::thread;
 use std::time::Duration;
 
 fn main() {
     #[cfg(feature = "precise-time")]
     let timer = howlong::HighResolutionTimer::new();
-    // temp();
     let cli = Cli::parse();
 
     match cli.command {
@@ -263,38 +262,3 @@ fn get_color(ratio: f64) -> (u8, u8, u8) {
         (255, 0, 0) // Strong red
     }
 }
-
-// fn temp() {
-//     let data = Data::load();
-//     load_component_prices(&None, true).ok();
-//     let mut tiebreakers = vec![];
-//     for (mat, mat_data) in data.comps.iter() {
-//         if mat_data.weapon.len() == 0 {
-//             continue;
-//         }
-//         let mut good = true;
-//         for compval in mat_data.weapon.iter() {
-//             if data.perks.get(compval.perk).ranks[1].threshold
-//                 < (compval.base as u16 + compval.roll as u16)
-//             {
-//                 good = false;
-//             }
-//         }
-//         if good {
-//             tiebreakers.push((
-//                 mat,
-//                 mat_data.weapon.len(),
-//                 PRICES.read().unwrap().as_ref().unwrap().get_adjusted(mat) as usize,
-//             ));
-//         }
-//     }
-//     tiebreakers.sort_by(|x, y| {
-//         if x.1 == y.1 {
-//             x.2.cmp(&y.2)
-//         } else {
-//             x.1.cmp(&y.1)
-//         }
-//     });
-//     tiebreakers = tiebreakers.into_iter().unique_by(|x| x.1).collect_vec();
-//     println!("{:#?}", tiebreakers);
-// }
