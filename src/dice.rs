@@ -2,19 +2,14 @@ use once_cell::sync::Lazy;
 use std::{collections::HashMap, sync::Arc, sync::Mutex};
 
 /// Binomial coefficient $`\frac{n!}{k!(n-k)!}`$
-pub fn choose(n: usize, k: usize) -> f64 {
+pub fn choose(n: usize, k: usize) -> u128 {
     if k > n {
-        return 0.0;
+        return 0;
     }
+    let k = k.max(n - k) as u128;
+    let n = n as u128;
 
-    let mut res = 1.0;
-    let mut n = n as f64;
-    for d in (1..=k).rev() {
-        res *= n / d as f64;
-        n -= 1.0;
-    }
-
-    res
+    ((k + 1)..=n).product::<u128>() / (1..=(n - k)).product::<u128>()
 }
 
 /// Calculates the chance to roll `val` with `die_count` amount of dice where each die has `die_sides` faces.
@@ -28,8 +23,10 @@ pub fn dice_roll(val: usize, die_count: usize, die_sides: usize) -> f64 {
     }
 
     for k in 0..=((val - die_count) / die_sides) {
-        let sign = if k % 2 == 0 { 1f64 } else { -1f64 };
-        res += sign * choose(die_count, k) * choose(val - die_sides * k - 1, die_count - 1);
+        let sign = if k % 2 == 0 { 1. } else { -1. };
+        res += sign
+            * choose(die_count, k) as f64
+            * choose(val - die_sides * k - 1, die_count - 1) as f64;
     }
 
     res / (die_sides as f64).powf(die_count as f64)
@@ -88,12 +85,13 @@ mod tests {
     use approx::*;
     use test_case::test_case;
 
-    #[test_case(0, 0 => is almost 1.0 precision f64::EPSILON)]
-    #[test_case(0, 5 => is almost 0.0 precision f64::EPSILON)]
-    #[test_case(5, 0 => is almost 1.0 precision f64::EPSILON)]
-    #[test_case(5, 5 => is almost 1.0 precision f64::EPSILON)]
-    #[test_case(5, 2 => is almost 10.0 precision f64::EPSILON)]
-    fn choose_tests(n: usize, k: usize) -> f64 {
+    #[test_case(0, 0 => 1)]
+    #[test_case(0, 5 => 0)]
+    #[test_case(5, 0 => 1)]
+    #[test_case(5, 5 => 1)]
+    #[test_case(5, 2 => 10)]
+    #[test_case(25, 5 => 53130)]
+    fn choose_tests(n: usize, k: usize) -> u128 {
         choose(n, k)
     }
 

@@ -170,11 +170,17 @@ impl Solver {
         validate_input(&args, wanted_gizmo, &data)?;
         load_component_prices(&args.price_file, false)?;
         set_shell_price(args.gizmo_type, args.ancient);
-        let materials = get_materials(&args, &data, wanted_gizmo)?;
-        let materials = Arc::new(split_materials(&args, &data, wanted_gizmo, materials));
+        let materials = Arc::new(split_materials(
+            &args,
+            &data,
+            wanted_gizmo,
+            get_materials(&args, &data, wanted_gizmo)?,
+            get_tiebreaker_materials(&args, &data),
+        ));
         let total_combination_count = calc_combination_count(
             materials.conflict.len(),
             materials.no_conflict.len(),
+            materials.tiebreakers.len(),
             args.ancient,
         );
         let bar_progress = Arc::new(atomic::AtomicU64::new(0));
@@ -254,6 +260,7 @@ impl Solver {
                     .iter()
                     .copied()
                     .combinations(n_conflict_mats)
+                    .map(Arc::new)
                 {
                     for n_noconflict_mats in
                         0..=usize::min(n_mats_used - n_conflict_mats, materials.no_conflict.len())
@@ -263,57 +270,90 @@ impl Solver {
                             .iter()
                             .copied()
                             .combinations(n_noconflict_mats)
+                            .map(Arc::new)
                         {
-                            let mut mats = no_conflict_mats;
-                            mats.extend_from_slice(&conflict_mats);
-                            let mats = Arc::new(mats);
-                            for unordered_mats in
-                                mats.iter().copied().combinations_with_replacement(
-                                    n_mats_used - n_conflict_mats - n_noconflict_mats,
-                                )
-                            {
-                                let tx = self.result_tx.as_ref().unwrap().clone();
-                                let data = self.data.clone();
-                                let args = self.meta.args.clone();
-                                let budgets = budgets.clone();
-                                let bar_progress = self.meta.bar_progress.clone();
-                                let mats = mats.clone();
-                                let cancel_signal = self.meta.cancel_signal.clone();
-                                while pool.queued_count() > 100000 {
-                                    std::thread::sleep(ten_millis);
-                                }
-                                if cancel_signal.load(Relaxed) {
-                                    break 'cancel;
-                                }
-                                pool.execute(move || {
-                                    let mut has_conflict = None;
-                                    for ordered_mats in mats
+                            for n_tiebreaker_mats in 0..=usize::min(
+                                n_mats_used - n_conflict_mats - n_noconflict_mats,
+                                materials.tiebreakers.len(),
+                            ) {
+                                for tiebreaker_mats in materials
+                                    .tiebreakers
+                                    .iter()
+                                    .copied()
+                                    .combinations(n_tiebreaker_mats)
+                                    .map(Arc::new)
+                                {
+                                    for repeated_mats in conflict_mats
                                         .iter()
+                                        .chain(no_conflict_mats.iter())
                                         .copied()
-                                        .permutations(n_conflict_mats + n_noconflict_mats)
+                                        .combinations_with_replacement(
+                                            n_mats_used
+                                                - n_conflict_mats
+                                                - n_noconflict_mats
+                                                - n_tiebreaker_mats,
+                                        )
+                                        .map(Arc::new)
                                     {
+                                        let tx = self.result_tx.as_ref().unwrap().clone();
+                                        let data = self.data.clone();
+                                        let args = self.meta.args.clone();
+                                        let bar_progress = self.meta.bar_progress.clone();
+                                        let cancel_signal = self.meta.cancel_signal.clone();
+                                        let budgets = budgets.clone();
+                                        let conflict_mats = conflict_mats.clone();
+                                        let no_conflict_mats = no_conflict_mats.clone();
+                                        let tiebreaker_mats = tiebreaker_mats.clone();
+                                        let repeated_mats = repeated_mats.clone();
+
+                                        while pool.queued_count() > 100000 {
+                                            std::thread::sleep(ten_millis);
+                                        }
                                         if cancel_signal.load(Relaxed) {
-                                            break;
+                                            break 'cancel;
                                         }
-                                        if has_conflict.is_none() || (has_conflict.unwrap() == true)
-                                        {
-                                            let mut mat_combination = ordered_mats;
-                                            mat_combination.extend_from_slice(&unordered_mats);
-                                            let lines = calc_wanted_gizmo_probabilities(
-                                                &data,
-                                                &args,
-                                                &budgets,
-                                                mat_combination,
-                                                wanted_gizmo,
-                                                &mut has_conflict,
-                                            );
-                                            if lines.len() > 0 {
-                                                tx.send(lines).ok();
+
+                                        pool.execute(move || {
+                                            let mut has_conflict = None;
+                                            for ordered_mats in conflict_mats
+                                                .iter()
+                                                .chain(no_conflict_mats.iter())
+                                                .chain(tiebreaker_mats.iter())
+                                                .copied()
+                                                .permutations(
+                                                    n_conflict_mats
+                                                        + n_noconflict_mats
+                                                        + n_tiebreaker_mats,
+                                                )
+                                            {
+                                                if cancel_signal.load(Relaxed) {
+                                                    break;
+                                                }
+                                                if has_conflict.is_none()
+                                                    || (has_conflict.unwrap() == true)
+                                                {
+                                                    let mat_combination = ordered_mats
+                                                        .iter()
+                                                        .chain(repeated_mats.iter())
+                                                        .copied()
+                                                        .collect_vec();
+                                                    let lines = calc_wanted_gizmo_probabilities(
+                                                        &data,
+                                                        &args,
+                                                        &budgets,
+                                                        mat_combination,
+                                                        wanted_gizmo,
+                                                        &mut has_conflict,
+                                                    );
+                                                    if lines.len() > 0 {
+                                                        tx.send(lines).ok();
+                                                    }
+                                                }
+                                                bar_progress.fetch_add(1, Relaxed);
                                             }
-                                        }
-                                        bar_progress.fetch_add(1, Relaxed);
+                                        });
                                     }
-                                });
+                                }
                             }
                         }
                     }
@@ -328,25 +368,34 @@ impl Solver {
     }
 }
 
-pub fn get_tiebreaker_materials(data: &Data, gizmo_type: GizmoType) -> Vec<MaterialName> {
+pub fn get_tiebreaker_materials(args: &Args, data: &Data) -> Vec<MaterialName> {
+    if !args.include_tiebreakers {
+        return vec![];
+    }
     let mut tiebreakers = vec![];
 
     for (mat, mat_data) in data.comps.iter() {
-        if mat_data[gizmo_type].len() == 0 {
+        if mat_data[args.gizmo_type].len() == 0 {
             continue;
         }
         let mut good = true;
-        for compval in mat_data[gizmo_type].iter() {
-            if data.perks.get(compval.perk).ranks[1].threshold
-                < (compval.base as u16 + compval.roll as u16)
-            {
+        for compval in mat_data[args.gizmo_type].iter() {
+            let mut perk_roll = compval.roll as u64;
+            let mut perk_base = compval.base as u64;
+
+            if args.ancient && !mat_data.ancient_only {
+                perk_roll = (perk_roll * 8) / 10;
+                perk_base = (perk_base * 8) / 10;
+            }
+
+            if (data.perks.get(compval.perk).ranks[1].threshold as u64) < (perk_base + perk_roll) {
                 good = false;
             }
         }
         if good {
             tiebreakers.push((
                 mat,
-                mat_data[gizmo_type].len(),
+                mat_data[args.gizmo_type].len(),
                 component_prices::PRICES
                     .read()
                     .unwrap()
@@ -369,6 +418,7 @@ pub fn get_tiebreaker_materials(data: &Data, gizmo_type: GizmoType) -> Vec<Mater
         .into_iter()
         .unique_by(|(_, perk_count, _)| *perk_count)
         .map(|(mat_name, _, _)| mat_name)
+        .filter(|mat| !args.exclude.iter().contains(mat))
         .collect_vec()
 }
 
@@ -639,17 +689,10 @@ fn get_materials(
         ));
     }
 
-    let tiebreakers = if args.include_tiebreakers {
-        get_tiebreaker_materials(data, args.gizmo_type)
-    } else {
-        vec![]
-    };
-
     let possible_materials = perk_one_mats
         .into_iter()
         .chain(perk_two_mats)
         .chain(args.include.iter().copied())
-        .chain(tiebreakers.iter().copied())
         .unique()
         .sorted()
         .filter(|x| !args.exclude.iter().contains(x))
@@ -672,9 +715,14 @@ fn split_materials(
     data: &Data,
     wanted_gizmo: Gizmo,
     mats: Vec<MaterialName>,
+    tiebreakers: Vec<MaterialName>,
 ) -> SplitMaterials {
     let mut conflict = Vec::new();
     let mut no_conflict = Vec::new();
+    let tiebreakers = tiebreakers
+        .into_iter()
+        .filter(|x| !mats.contains(x))
+        .collect_vec();
 
     let cost_p1 =
         data.perks[wanted_gizmo.perks.0.name].ranks[wanted_gizmo.perks.0.rank as usize].cost;
@@ -688,6 +736,7 @@ fn split_materials(
         return SplitMaterials {
             conflict: mats,
             no_conflict: vec![],
+            tiebreakers,
         };
     }
 
@@ -717,6 +766,7 @@ fn split_materials(
     SplitMaterials {
         conflict,
         no_conflict,
+        tiebreakers,
     }
 }
 
@@ -742,26 +792,36 @@ fn generate_budgets(invention_level: &InventionLevel, ancient: bool) -> Vec<Budg
 /// soon as the combination contains at least one conflict material then we can't be certain that order doesn't matter
 /// so we have to check every order. But it's only the order of first occurrence that matters so the pattern abbc is the
 /// same as abcb. The order of the repeated materials also doesn't matter so abcbc is the same as abccb.
-fn calc_combination_count(conflict_size: usize, no_conflict_size: usize, is_ancient: bool) -> u64 {
+fn calc_combination_count(
+    conflict_size: usize,
+    no_conflict_size: usize,
+    tiebreakers_size: usize,
+    is_ancient: bool,
+) -> u64 {
     let slot_count = if is_ancient { 9 } else { 5 };
-    let mut count = 0.0;
+    let mut count = 0;
 
-    for i in 1..=slot_count {
-        count += dice::choose(no_conflict_size + i - 1, i); // Combination with repetition
+    for mats in 1..=slot_count {
+        count += dice::choose(no_conflict_size + mats - 1, mats); // Combination with repetition
 
-        for j in 1..=cmp::min(i, conflict_size) {
-            let mut x = 0.0;
-            for k in 0..=cmp::min(i - j, no_conflict_size) {
-                x += dice::choose(no_conflict_size, k)
-                    * utils::fac(j + k)
-                    * dice::choose(i - 1, i - j - k);
+        for conflict_mats in 1..=cmp::min(mats, conflict_size) {
+            for no_conflict_mats in 0..=cmp::min(mats - conflict_mats, no_conflict_size) {
+                for tiebreaker_mats in
+                    0..=cmp::min(mats - conflict_mats - no_conflict_mats, tiebreakers_size)
+                {
+                    count += dice::choose(no_conflict_size, no_conflict_mats) // Selection of no_conflict mats
+                        * dice::choose(conflict_size, conflict_mats) // Selection of conflict mats
+                        * dice::choose(tiebreakers_size, tiebreaker_mats) // Selection of tiebreaker mats
+                        * utils::fac(conflict_mats + no_conflict_mats + tiebreaker_mats) // Permutation of unique mats
+                        // Combination with repetition for the repeated conflict + no_conflict mats
+                        // tiebreaker mats are not repeated
+                        * dice::choose(mats - tiebreaker_mats - 1, mats - conflict_mats - no_conflict_mats - tiebreaker_mats);
+                }
             }
-
-            count += x * dice::choose(conflict_size, j);
         }
     }
 
-    (count + 0.5) as u64
+    count as u64
 }
 
 #[rustfmt::skip]

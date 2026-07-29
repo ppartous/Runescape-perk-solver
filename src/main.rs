@@ -4,9 +4,7 @@ use colored::Colorize;
 use indicatif::{ProgressBar, ProgressStyle};
 use itertools::Itertools;
 use perk_solver::{
-    Solver,
-    calc_gizmo_probabilities,
-    // component_prices::{load_component_prices, PRICES},
+    Solver, calc_gizmo_probabilities,
     prelude::*,
     result::{self, format_float, format_price},
 };
@@ -89,7 +87,6 @@ pub fn perk_solver(args: Args) {
     println!("{}\n", meta.args.as_ref());
     println!("{}\n", meta.materials);
 
-    // let x = setupData.bar_progress.clone();
     let bar_handler = thread::spawn(move || {
         let bar = ProgressBar::new(meta.total_combination_count);
         bar.set_style(

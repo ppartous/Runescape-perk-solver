@@ -31,12 +31,8 @@ pub fn format_int(mut num: i64) -> String {
 }
 
 /// Factorial operator (https://en.wikipedia.org/wiki/Factorial)
-pub fn fac(n: usize) -> f64 {
-    let mut r = 1;
-    for i in 2..=n {
-        r *= i;
-    }
-    r as f64
+pub fn fac(n: usize) -> u128 {
+    (1..=n as u128).product()
 }
 
 /// Convolutes two arrays <https://en.wikipedia.org/wiki/Convolution>
@@ -86,8 +82,13 @@ where
     T: std::fmt::Debug,
 {
     if acc.len() != exp.len() {
-        return Err(format!("Actual and expected have different lengths (actual: {}, expected: {})\nActual: {:#?}\nExpected: {:#?}",
-            acc.len(), exp.len(), acc, exp));
+        return Err(format!(
+            "Actual and expected have different lengths (actual: {}, expected: {})\nActual: {:#?}\nExpected: {:#?}",
+            acc.len(),
+            exp.len(),
+            acc,
+            exp
+        ));
     }
     Ok(())
 }
@@ -116,8 +117,10 @@ where
     K: std::fmt::Debug,
 {
     if acc != exp {
-        return Err(format!("Actual and expected have different '{}' values at index {} (actual: {}, expected: {})\nActual: {:#?}\nExpected: {:#?}",
-            name, i, acc, exp, acc_full, exp_full));
+        return Err(format!(
+            "Actual and expected have different '{}' values at index {} (actual: {}, expected: {})\nActual: {:#?}\nExpected: {:#?}",
+            name, i, acc, exp, acc_full, exp_full
+        ));
     }
     Ok(())
 }
@@ -147,9 +150,18 @@ where
     K: std::fmt::Debug,
 {
     if approx::relative_ne!(acc, exp, max_relative = max_relative * f64::EPSILON) {
-        return Err(format!("Actual and expected have different '{}' values at index {} (actual: {}, expected: {})\n\
+        return Err(format!(
+            "Actual and expected have different '{}' values at index {} (actual: {}, expected: {})\n\
             Delta: {} > {} \nActual: {:#?}\nExpected: {:#?}",
-            name, i, acc, exp, acc - exp, max_relative * f64::EPSILON, acc_full, exp_full));
+            name,
+            i,
+            acc,
+            exp,
+            acc - exp,
+            max_relative * f64::EPSILON,
+            acc_full,
+            exp_full
+        ));
     }
     Ok(())
 }

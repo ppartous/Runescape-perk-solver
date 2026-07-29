@@ -85,7 +85,7 @@ pub enum Commands {
         limit_cpu: bool,
 
         /// Add some materials that could potentially change the unstable sorting Jagex uses into a more favourable order
-        #[arg(long = "tiebreakers", default_value_t = true)]
+        #[arg(long = "tiebreakers", default_value_t = false)]
         include_tiebreakers: bool,
     },
     /// Show the gizmo probabilities for a given material combination
@@ -297,7 +297,7 @@ impl Default for Args {
             price_file: Some(String::from("prices.txt")),
             result_depth: 1,
             limit_cpu: false,
-            include_tiebreakers: true,
+            include_tiebreakers: false,
         }
     }
 }

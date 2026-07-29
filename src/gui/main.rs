@@ -236,10 +236,25 @@ fn MaterialsList(solver: &SolverMetadata) -> Element {
                 }
             }
         }
+        if solver.args.include_tiebreakers {
+            div {
+                class: "tiebreaker-materials",
+                b { "Tiebreakers: " }
+                span {
+                    for (i, mat) in solver.materials.tiebreakers.iter().enumerate() {
+                        if i > 0 {
+                            ", "
+                        }
+                        {WikiImage(mat.to_str())}
+                        "{mat}"
+                    }
+                }
+            }
+        }
         if !solver.args.exclude.is_empty() {
             div {
                 class: "excluded-materials",
-                b { "Excluded materials: " }
+                b { "Excluded: " }
                 span {
                     for (i, mat) in solver.args.exclude.iter().enumerate() {
                         if i > 0 {
